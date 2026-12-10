@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胡法洋 · 作品集</title>
+<meta name="description" content="胡法洋作品集：多平台账号主页、受众画像、竞品拆解、8 条爆款作品与逐条复盘。">
+<style>
+  :root{
+    --bg:#fcfcfa;
+    --card:#ffffff;
+    --ink:#17171a;
+    --body:#31313a;
+    --sub:#75757e;
+    --line:#e7e4dd;
+    --line-soft:#f0eee8;
+    --accent:#a4552f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    font-size:15.5px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%}
+  html,body{overflow-x:hidden}
+  a{color:inherit}
+
+  .wrap{
+    display:grid;
+    grid-template-columns:206px minmax(0,1fr);
+    gap:60px;
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ---------- 侧边目录 ---------- */
+  .toc{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    padding:64px 0 40px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .toc-title{
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--sub);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .toc a{
+    display:flex;
+    gap:10px;
+    padding:6px 0;
+    font-size:13.5px;
+    color:#6c6c74;
+    text-decoration:none;
+    border-left:2px solid transparent;
+    padding-left:12px;
+    margin-left:-12px;
+    transition:color .18s ease,border-color .18s ease;
+  }
+  .toc a i{
+    font-style:normal;
+    font-size:11px;
+    color:#b6b2a9;
+    font-variant-numeric:tabular-nums;
+    padding-top:2px;
+  }
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--ink);border-left-color:var(--accent)}
+  .toc a.on i{color:var(--accent)}
+  .toc-foot{
+    margin-top:auto;
+    font-size:11.5px;
+    line-height:1.6;
+    color:#a8a49c;
+  }
+
+  main{padding:76px 0 90px;min-width:0;max-width:100%}
+
+  /* ---------- 头部 ---------- */
+  .eyebrow{
+    font-size:11.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  h1{
+    font-size:clamp(38px,5.2vw,58px);
+    line-height:1.05;
+    letter-spacing:-.035em;
+    font-weight:600;
+    margin:16px 0 20px;
+    color:var(--ink);
+  }
+  .lead{
+    font-size:16.5px;
+    line-height:1.8;
+    color:#3b3b44;
+    max-width:640px;
+    margin:0;
+  }
+  .lead-note{
+    font-size:12.5px;
+    color:#a8a49c;
+    margin:10px 0 0;
+  }
+  .stats{
+    display:flex;
+    margin:36px 0 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat{
+    flex:1;
+    padding:22px 20px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:0;padding-right:0}
+  .stat b{
+    display:block;
+    font-size:31px;
+    line-height:1.1;
+    font-weight:600;
+    letter-spacing:-.03em;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{
+    display:block;
+    margin-top:7px;
+    font-size:12.5px;
+    color:var(--sub);
+  }
+
+  /* ---------- 章节 ---------- */
+  .sec{
+    margin-top:60px;
+    padding-top:46px;
+    border-top:1px solid var(--line);
+    scroll-margin-top:28px;
+  }
+  .sec-head{display:flex;gap:16px;align-items:baseline}
+  .sec-idx{
+    font-size:12px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+    padding-top:8px;
+    flex:none;
+  }
+  h2{
+    font-size:clamp(22px,2.4vw,27px);
+    letter-spacing:-.02em;
+    font-weight:600;
+    color:var(--ink);
+    margin:0;
+    line-height:1.35;
+  }
+  .sec-desc{
+    margin:14px 0 0 44px;
+    color:#5b5b64;
+    max-width:660px;
+  }
+  h3{
+    font-size:16px;
+    font-weight:600;
+    color:var(--ink);
+    margin:34px 0 12px;
+    padding-left:12px;
+    border-left:2px solid var(--line);
+  }
+  h3:first-of-type{margin-top:30px}
+
+  /* ---------- 图片 ---------- */
+  .grid{
+    display:grid;
+    gap:20px 18px;
+    margin:26px 0 0;
+  }
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-wide{margin-left:44px}
+  .shot{margin:0;min-width:0}
+  .shot button{
+    min-width:0;
+    display:block;
+    width:100%;
+    padding:0;
+    line-height:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    cursor:zoom-in;
+    transition:transform .26s cubic-bezier(.2,.6,.2,1),box-shadow .26s ease,border-color .26s ease;
+  }
+  .shot button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 30px rgba(24,22,18,.09);
+    border-color:#d6d2c9;
+  }
+  .shot button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .shot img{display:block;width:100%;height:auto;min-width:0}
+  .shot figcaption{
+    margin-top:10px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--sub);
+  }
+  .shot figcaption em{
+    font-style:normal;
+    color:#a8a49c;
+  }
+
+  /* ---------- 案例卡片 ---------- */
+  .case{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px 26px 22px;
+    margin:18px 0 0;
+  }
+  .grid-wide .case{margin-left:0}
+  .case-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:10px 12px;
+    margin-bottom:14px;
+  }
+  .case-no{
+    font-size:11.5px;
+    letter-spacing:.12em;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  .case h4{
+    margin:0;
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  dl.kv{
+    display:grid;
+    grid-template-columns:76px minmax(0,1fr);
+    gap:9px 16px;
+    margin:0;
+    font-size:14.5px;
+  }
+  dl.kv dt{color:var(--sub);font-size:13.5px;padding-top:1px}
+  dl.kv dd{margin:0;color:#33333b}
+  .metrics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid var(--line-soft);
+  }
+  .metric{
+    font-size:12.5px;
+    color:#46464e;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 10px;
+    font-variant-numeric:tabular-nums;
+  }
+  .metric b{font-weight:600;color:var(--ink)}
+  .metric.src{border-style:dashed;color:var(--sub)}
+  .metric.src a{color:var(--sub);text-decoration:none;border-bottom:1px solid #d6d2c9}
+
+  /* ---------- 提示条 ---------- */
+  .note{
+    margin:22px 0 0 44px;
+    padding:4px 0 4px 18px;
+    border-left:2px solid var(--accent);
+    color:#3b3b44;
+    max-width:620px;
+  }
+  .note small{display:block;color:var(--sub);font-size:12.5px;margin-top:6px}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:76px;
+    padding-top:34px;
+    border-top:1px solid var(--line);
+    color:var(--sub);
+    font-size:13.5px;
+  }
+  .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 30px;
+    margin-bottom:18px;
+    font-size:14px;
+    color:#33333b;
+  }
+  .contact b{font-weight:600;margin-right:8px;color:var(--sub);font-weight:400}
+  footer p{margin:0;font-size:12.5px;line-height:1.8}
+  footer .sig{color:#a8a49c;margin-top:10px}
+
+  /* ---------- 灯箱 ---------- */
+  .lb{
+    position:fixed;
+    inset:0;
+    z-index:80;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(16,16,18,.94);
+    padding:4vh 4vw;
+  }
+  .lb.on{display:flex}
+  .lb img{
+    max-width:100%;
+    max-height:86vh;
+    object-fit:contain;
+    border-radius:4px;
+    background:#fff;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .lb .cap{
+    position:absolute;
+    left:0;right:0;
+    bottom:2.2vh;
+    text-align:center;
+    color:#cfcfd4;
+    font-size:12.5px;
+    padding:0 6vw;
+  }
+  .lb .btn{
+    position:absolute;
+    background:none;
+    border:0;
+    color:#e9e9ec;
+    font-size:26px;
+    line-height:1;
+    padding:12px 14px;
+    cursor:pointer;
+    opacity:.65;
+    transition:opacity .2s ease;
+    font-family:inherit;
+  }
+  .lb .btn:hover{opacity:1}
+  .lb .x{top:16px;right:20px;font-size:22px}
+  .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:8px;top:50%;transform:translateY(-50%)}
+
+  @media (max-width:1040px){
+    .toc{display:none}
+    .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:0 26px}
+    main{padding:54px 0 70px}
+    .sec-desc,.note{margin-left:0}
+    .grid-wide{margin-left:0}
+  }
+  @media (max-width:680px){
+    body{font-size:15px}
+    .wrap{padding:0 18px}
+    .stats{flex-wrap:wrap}
+    .stat{flex:1 1 33%;padding:16px 12px 14px 0}
+    .stat b{font-size:24px}
+    .cols-2,.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid{gap:14px 12px}
+    dl.kv{grid-template-columns:64px minmax(0,1fr);gap:8px 12px;font-size:14px}
+    .case{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+  @media print{
+    .toc,.lb{display:none}
+    .wrap{display:block;max-width:none}
+    .sec{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside class="toc">
+    <div class="toc-title">目录</div>
+    <a href="#s1"><i>01</i>账号主页</a>
+    <a href="#s2"><i>02</i>受众画像</a>
+    <a href="#s3"><i>03</i>竞品分析</a>
+    <a href="#s4"><i>04</i>爆款作品</a>
+    <a href="#s5"><i>05</i>爆款拆解</a>
+    <a href="#s6"><i>06</i>商单大纲</a>
+    <a href="#s7"><i>07</i>选题库</a>
+    <a href="#s8"><i>08</i>素材库</a>
+    <a href="#s9"><i>09</i>加分项</a>
+    <div class="toc-foot">共 9 个模块<br>25 张原图</div>
+  </aside>
+
+  <main>
+
+    <header class="hero">
+      <div class="eyebrow">Portfolio · 作品集</div>
+      <h1>胡法洋</h1>
+      <p class="lead">抖音 / 小红书 / 视频号多平台账号运营：从受众画像、竞品拆解，到 8 条爆款作品的选题复盘与素材资产库。</p>
+      <p class="lead-note">定位句由原文档章节归纳，未添加外部信息。</p>
+
+      <div class="stats">
+        <div class="stat"><b>09</b><span>内容模块</span></div>
+        <div class="stat"><b>08</b><span>爆款作品</span></div>
+        <div class="stat"><b>03</b><span>平台账号</span></div>
+      </div>
+    </header>
+
+    <!-- 01 -->
+    <section class="sec" id="s1">
+      <div class="sec-head"><span class="sec-idx">01</span><h2>账号主页 · 多平台</h2></div>
+      <p class="sec-desc">各平台主页截图：抖音 / 小红书 / 视频号，关注并点赞在职期间所有作品。</p>
+      <div class="grid cols-2">
+        <figure class="shot">
+          <button type="button" data-full="assets/01.jpg" data-cap="抖音主页 · 力姐留学">
+            <img src="assets/01.jpg" alt="抖音账号主页截图：力姐留学，112.2 万获赞、16.6 万粉丝、1411 条作品" loading="lazy">
+          </button>
+          <figcaption>抖音主页 · 力姐留学 <em>— 112.2 万获赞 / 16.6 万粉丝 / 1411 条作品</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/02.jpg" data-cap="力姐留学 · 账号主页（9.2 万粉丝 / 50.4 万获赞与收藏）">
+            <img src="assets/02.jpg" alt="力姐留学账号主页截图：9.2 万粉丝、50.4 万获赞" loading="lazy">
+          </button>
+          <figcaption>力姐留学 · 账号主页 <em>— 9.2 万粉丝 / 50.4 万获赞与收藏</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/03.jpg" data-cap="小红书主页 · 力姐聊留学">
+            <img src="assets/03.jpg" alt="小红书账号主页截图：力姐聊留学" loading="lazy">
+          </button>
+          <figcaption>小红书主页 · 力姐聊留学 <em>— 10 年留学行业从业背景</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/04.jpg" data-cap="小红书主页 · 力姐聊留学（1.9 万粉丝 / 28.8 万获赞）">
+            <img src="assets/04.jpg" alt="小红书账号主页截图：1.9 万粉丝、28.8 万获赞" loading="lazy">
+          </button>
+          <figcaption>小红书主页 · 力姐聊留学 <em>— 1.9 万粉丝 / 28.8 万获赞</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec" id="s2">
+      <div class="sec-head"><span class="sec-idx">02</span><h2>受众画像截图</h2></div>
+      <p class="sec-desc">粉丝画像、八大人群占比、地域与消费偏好截图。</p>
+      <div class="grid cols-2">
+        <figure class="shot">
+          <button type="button" data-full="assets/05.png" data-cap="粉丝地域 / 性别 / 年龄分布">
+            <img src="assets/05.png" alt="后台粉丝地域分布地图、城市分布柱状图、性别与年龄分布" loading="lazy">
+          </button>
+          <figcaption>粉丝画像 <em>— 地域分布、城市 TOP、性别与年龄结构</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/06.jpg" data-cap="内容与粉丝数据概览">
+            <img src="assets/06.jpg" alt="后台内容与粉丝数据概览表格截图" loading="lazy">
+          </button>
+          <figcaption>数据概览 <em>— 内容与粉丝的周期数据对照</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/07.png" data-cap="八大人群占比">
+            <img src="assets/07.png" alt="八大人群占比柱状图，潇洒中产占比最高" loading="lazy">
+          </button>
+          <figcaption>八大人群占比 <em>— 潇洒中产 33.7%，新锐白领次之</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec" id="s3">
+      <div class="sec-head"><span class="sec-idx">03</span><h2>竞品账号分析截图</h2></div>
+      <p class="sec-desc">竞品列表与各项数据截图，标注标杆竞品后逐条拆解。</p>
+      <div class="grid cols-2 grid-wide">
+        <figure class="shot">
+          <button type="button" data-full="assets/08.jpg" data-cap="竞品达人数据表（一）">
+            <img src="assets/08.jpg" alt="竞品账号数据表截图：达人、粉丝量、互动数据" loading="lazy">
+          </button>
+          <figcaption>竞品数据表 <em>— 账号、粉丝量级与互动指标横向对比</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/09.jpg" data-cap="竞品达人数据表（二）">
+            <img src="assets/09.jpg" alt="竞品账号数据表截图续：内容标签与爆款表现" loading="lazy">
+          </button>
+          <figcaption>竞品数据表 <em>— 内容标签与爆款表现</em></figcaption>
+        </figure>
+      </div>
+      <p class="note">标杆竞品：竞品账号分析拆解。原文档内附拆解文件《商业分析_暴叔讲留学.html》。</p>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec" id="s4">
+      <div class="sec-head"><span class="sec-idx">04</span><h2>爆款截图（在自己范围内爆款的 8 条）</h2></div>
+      <p class="sec-desc">8 条爆款作品的封面截图，均为在职期间独立完成的选题与脚本。</p>
+      <div class="grid cols-3">
+        <figure class="shot">
+          <button type="button" data-full="assets/10.jpg" data-cap="爆款 01 · 在英国留学一个月1万生活费够花吗">
+            <img src="assets/10.jpg" alt="爆款作品封面：在英国留学一个月 1 万生活费够花吗" loading="lazy">
+          </button>
+          <figcaption>01 <em>在英国留学一个月1万生活费够花吗</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/11.jpg" data-cap="爆款 02 · 留学生私生活有多乱">
+            <img src="assets/11.jpg" alt="爆款作品封面：留学生私生活有多乱" loading="lazy">
+          </button>
+          <figcaption>02 <em>留学生私生活有多乱</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/12.jpg" data-cap="爆款 03 · 女儿出国留学 一定要叮嘱这三件事">
+            <img src="assets/12.jpg" alt="爆款作品封面：女儿出国留学 一定要叮嘱这三件事" loading="lazy">
+          </button>
+          <figcaption>03 <em>女儿出国留学 一定要叮嘱这三件事</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/13.jpg" data-cap="爆款 04 · 留学生安全：这3件事千万别做">
+            <img src="assets/13.jpg" alt="爆款作品封面：留学生安全 这 3 件事千万别做" loading="lazy">
+          </button>
+          <figcaption>04 <em>留学生安全：这 3 件事千万别做</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/14.jpg" data-cap="爆款 05 · 国外教授最讨厌中国留学生的行为">
+            <img src="assets/14.jpg" alt="爆款作品封面：国外教授最讨厌中国留学生的行为" loading="lazy">
+          </button>
+          <figcaption>05 <em>国外教授最讨厌中国留学生的行为</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/15.jpg" data-cap="爆款 06 · 留学生英语差 一定要去看动画片">
+            <img src="assets/15.jpg" alt="爆款作品封面：留学生英语差 一定要去看动画片" loading="lazy">
+          </button>
+          <figcaption>06 <em>留学生英语差 一定要去看动画片</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/16.jpg" data-cap="爆款 07 · 不同预算能去哪个国家留学？">
+            <img src="assets/16.jpg" alt="爆款作品封面：不同预算能去哪个国家留学" loading="lazy">
+          </button>
+          <figcaption>07 <em>不同预算能去哪个国家留学？</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/17.jpg" data-cap="爆款 08 · 一句话讲清雅思不同阶段应该看什么剧">
+            <img src="assets/17.jpg" alt="爆款作品封面：一句话讲清雅思不同阶段应该看什么剧" loading="lazy">
+          </button>
+          <figcaption>08 <em>一句话讲清雅思不同阶段应该看什么剧</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="sec" id="s5">
+      <div class="sec-head"><span class="sec-idx">05</span><h2>爆款分析【拆自己】</h2></div>
+      <p class="sec-desc">逐条拆解的结论。这里放出 3 条最爆款的思路拆解：选题、受众、收获、动作、开头、结构、整体思路。</p>
+
+      <div class="grid-wide">
+        <article class="case">
+          <div class="case-head">
+            <span class="case-no">CASE 01</span>
+            <h4>一句话讲清雅思不同阶段应该看什么剧！</h4>
+          </div>
+          <dl class="kv">
+            <dt>受众</dt>
+            <dd>主要是 30–48 岁的精致妈妈和 18–30 岁的 Z 世代。</dd>
+            <dt>收获</dt>
+            <dd>39 秒拿到一份按雅思分数分好档的刷剧清单，从 0 分到 7 分看哪部、练啥能力，能快速找到答案。</dd>
+            <dt>开头</dt>
+            <dd>用画面的雅思分数阶段去匹配两部幼稚动画片的内容引起反差，抓住受众想继续看下去的好奇心。</dd>
+            <dt>结构</dt>
+            <dd>开头用动画片的反差留住受众，再以每个阶段都要看的内容去做讲解。</dd>
+            <dt>思路</dt>
+            <dd>整体流程用的当时比较火的开枪卡点内容形式，采用快速给答案的方式开头，再用雅思低分段配上动画片的反差留住受众，也是为了能够触达到更多的受众；然后让 IP 讲解每个阶段看的内容好处是什么、能够获得什么。视频虽然只有短短几十秒，但能让受众快速找到自己那一档的内容拿到答案。</dd>
+          </dl>
+          <div class="metrics">
+            <span class="metric">点赞 <b>16.1w</b></span>
+            <span class="metric">评论 <b>917</b></span>
+            <span class="metric">收藏 <b>9.7w</b></span>
+            <span class="metric">分享 <b>3.3w</b></span>
+            <span class="metric">关注 <b>1200+</b></span>
+            <span class="metric">私信 <b>50+</b></span>
+            <span class="metric src"><a href="https://v.douyin.com/_mwBZ3dqhgM/" target="_blank" rel="noopener">原片链接</a></span>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-head">
+            <span class="case-no">CASE 02</span>
+            <h4>留学生你英语差 一定要看动画片</h4>
+          </div>
+          <dl class="kv">
+            <dt>受众</dt>
+            <dd>主要是 38–52 岁的精致妈妈——怕孩子出国吃亏的家长，和 18–25 岁的 Z 世代——刚出国或准备留学的在读学生。</dd>
+            <dt>收获</dt>
+            <dd>1 分钟拿到 3 部按难度分好层的动画片单，知道每部能练什么，把枯燥学英语变成轻松追剧。</dd>
+            <dt>开头</dt>
+            <dd>顶部常驻大字标题「留学生英语差一定要看动画片」，博主直视镜头用反常识开头「这可不是开玩笑，而是最快乐的语感训练方法」，勾起好奇。</dd>
+            <dt>结构</dt>
+            <dd>反常识破题留人 → 按水平依次推荐 3 部动画（《咱们裸熊》日常融入、《瑞克和莫蒂》进阶俚语、《米奇妙妙屋》反转推荐零基础）并插播片段 → 结尾承诺看几个月英语像开挂。</dd>
+            <dt>思路</dt>
+            <dd>踩中留学生听不懂课又啃不下教材的痛点，用「看动画片练英语」制造反差感降低心理门槛；同时按基础分层给明确片单，让人快速对号入座，最后以「看完这些动画就能有很大收获」收尾。</dd>
+          </dl>
+          <div class="metrics">
+            <span class="metric">点赞 <b>5427</b></span>
+            <span class="metric">评论 <b>55</b></span>
+            <span class="metric">收藏 <b>7553</b></span>
+            <span class="metric">分享 <b>3498</b></span>
+            <span class="metric src"><a href="https://v.douyin.com/5IZTNVcZFao/" target="_blank" rel="noopener">原片链接</a></span>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="case-head">
+            <span class="case-no">CASE 03</span>
+            <h4>国外教授最讨厌中国留学生的行为</h4>
+          </div>
+          <dl class="kv">
+            <dt>受众</dt>
+            <dd>主要是 38–52 岁的精致妈妈——怕孩子出国吃亏的家长，和 18–25 岁的 Z 世代——刚出国或准备留学的在读学生。</dd>
+            <dt>收获</dt>
+            <dd>直接拿到两套国外课堂避坑实操法（怎么按礼节给教授发邮件、怎么在课堂刷存在感拿高分），同时打消「国外教授天然歧视中国学生」的焦虑。</dd>
+            <dt>开头</dt>
+            <dd>顶部绿白大字标题配合外国教授抠图制造反差，一上来直接替教授说话「不能赖有一些外国教授不喜欢中国学生，因为有俩毛病中国学生特容易犯」，用轻微冒犯感拉住观众看下去。</dd>
+            <dt>结构</dt>
+            <dd>开头用国内外对比讲述留学生在外国会被讨厌 → 拆第 1 个坑（要私人号码 + 乱发邮件）并给标准邮件模板 → 拆第 2 个坑（课堂当隐形人）并给抢分做法 → 结尾复述两件事，再夸中国学生执行力强做情绪拉回。</dd>
+            <dt>思路</dt>
+            <dd>先用「教授讨厌什么」制造危机感留住学生和家长，再把「怕被歧视」转成「学会规则就能拿高分」；中间给的都是凌晨发邮件、课堂沉默等极具体的画面痛点，最后总结跟开头反托「外国教授对留学生都是好印象」来结尾。</dd>
+          </dl>
+          <div class="metrics">
+            <span class="metric">点赞 <b>2234</b></span>
+            <span class="metric">评论 <b>10</b></span>
+            <span class="metric">收藏 <b>1214</b></span>
+            <span class="metric">分享 <b>1922</b></span>
+            <span class="metric">关注 / 私信 <b>待补后台数据</b></span>
+            <span class="metric src"><a href="https://v.douyin.com/4KDn-znMMM4/" target="_blank" rel="noopener">原片链接</a></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="sec" id="s6">
+      <div class="sec-head"><span class="sec-idx">06</span><h2>大纲（商单）</h2></div>
+      <p class="sec-desc">商单大纲：没有广子。</p>
+      <p class="note">原文档这一节只有这句话，未附其他大纲或报价文件。</p>
+    </section>
+
+    <!-- 07 -->
+    <section class="sec" id="s7">
+      <div class="sec-head"><span class="sec-idx">07</span><h2>选题库截图</h2></div>
+      <p class="sec-desc">选题库截图：按人群、痛点、形式维护的选题池，随时可开工。</p>
+      <div class="grid cols-1" style="grid-template-columns:minmax(0,1fr);margin-left:44px">
+        <figure class="shot">
+          <button type="button" data-full="assets/18.jpg" data-cap="选题库">
+            <img src="assets/18.jpg" alt="选题库多维表格截图：选题、人群、状态等字段" loading="lazy">
+          </button>
+          <figcaption>选题库 <em>— 多维表格维护的选题池，含人群、角度与推进状态</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="sec" id="s8">
+      <div class="sec-head"><span class="sec-idx">08</span><h2>素材库</h2></div>
+      <p class="sec-desc">素材库截图：按主题归档的画面素材、爆款拆解与参考片，随用随取。</p>
+      <div class="grid cols-1" style="grid-template-columns:minmax(0,1fr);margin-left:44px">
+        <figure class="shot">
+          <button type="button" data-full="assets/19.jpg" data-cap="素材库">
+            <img src="assets/19.jpg" alt="素材库截图：分门别类的视频素材与参考片" loading="lazy">
+          </button>
+          <figcaption>素材库 <em>— 分门别类的画面素材与参考片</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="sec" id="s9">
+      <div class="sec-head"><span class="sec-idx">09</span><h2>加分项</h2></div>
+      <p class="sec-desc">个人知识库 / 学习库，加上 AI 视频制作和自建的小工具。</p>
+
+      <h3>个人知识库或学习库</h3>
+      <div class="grid cols-1" style="grid-template-columns:minmax(0,1fr)">
+        <figure class="shot">
+          <button type="button" data-full="assets/20.jpg" data-cap="个人知识库 / 学习库">
+            <img src="assets/20.jpg" alt="个人知识库截图：按主题分栏的笔记库" loading="lazy">
+          </button>
+          <figcaption>个人知识库 <em>— 按主题分栏，沉淀选题、文案与拆解结论</em></figcaption>
+        </figure>
+      </div>
+
+      <h3>AI 视频制作</h3>
+      <div class="grid cols-1" style="grid-template-columns:minmax(0,1fr)">
+        <figure class="shot">
+          <button type="button" data-full="assets/21.jpg" data-cap="AI 视频制作 · 视频提取">
+            <img src="assets/21.jpg" alt="AI 视频制作工具截图：视频提取与分段" loading="lazy">
+          </button>
+          <figcaption>AI 视频制作 <em>— 视频提取、分段与素材复用</em></figcaption>
+        </figure>
+      </div>
+
+      <h3>AI 小工具</h3>
+      <div class="grid cols-2">
+        <figure class="shot">
+          <button type="button" data-full="assets/22.jpg" data-cap="AI 小工具 · 评论区批量处理">
+            <img src="assets/22.jpg" alt="AI 小工具截图：评论区批量处理界面" loading="lazy">
+          </button>
+          <figcaption>评论区批量处理 <em>— 一次跑完几百条评论</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/23.png" data-cap="剪藏工具 · 保存到 Obsidian / 飞书知识库">
+            <img src="assets/23.png" alt="浏览器剪藏工具截图：保存到 Obsidian / 飞书知识库" loading="lazy">
+          </button>
+          <figcaption>剪藏工具 <em>— 一键存进 Obsidian / 飞书知识库</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/24.jpg" data-cap="选题与脚本工具">
+            <img src="assets/24.jpg" alt="自建工具截图：选题与脚本管理" loading="lazy">
+          </button>
+          <figcaption>选题 / 脚本工具 <em>— 自建工作台</em></figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" data-full="assets/25.jpg" data-cap="多平台采集工具">
+            <img src="assets/25.jpg" alt="多平台采集工具截图：移动端与桌面端同步" loading="lazy">
+          </button>
+          <figcaption>采集工具 <em>— 多平台一键采集入库</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <div class="contact">
+        <span><b>微信</b>hufayang（占位）</span>
+        <span><b>邮箱</b>your@email.com</span>
+        <span><b>电话</b>138-0000-0000</span>
+      </div>
+      <p>本页为静态单文件，可直接分享。</p>
+      <p class="sig">内容整理自飞书文档「胡法洋作品集」，图片均本地存放，离线可打开。</p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="btn x" type="button" aria-label="关闭">✕</button>
+  <button class="btn prev" type="button" aria-label="上一张">‹</button>
+  <img id="lbImg" alt="">
+  <button class="btn next" type="button" aria-label="下一张">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb');
+  var img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+  var i = 0;
+
+  function show(n) {
+    i = (n + btns.length) % btns.length;
+    img.src = btns[i].getAttribute('data-full');
+    img.alt = btns[i].querySelector('img') ? btns[i].querySelector('img').alt : '';
+    cap.textContent = btns[i].getAttribute('data-cap') || '';
+  }
+  function open(n) {
+    show(n);
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+  }
+
+  btns.forEach(function (b, n) {
+    b.addEventListener('click', function () { open(n); });
+  });
+  lb.querySelector('.x').addEventListener('click', close);
+  lb.querySelector('.prev').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+  lb.querySelector('.next').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === img) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var n = secs.indexOf(en.target);
+          links.forEach(function (l) { l.classList.remove('on'); });
+          if (n > -1) links[n].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-10% 0px -70% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
