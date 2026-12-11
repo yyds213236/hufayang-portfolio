@@ -1,7 +1,7 @@
 # 胡法洋 · 作品集网页
 
 把飞书文档「胡法洋作品集」（token `VJTodhStmoK5PNxKO3xckdMznIf`）按文档现有章节整理成的一个单页静态作品集：10 个模块、25 张原图。
-纯 HTML + CSS + 少量原生 JS，不依赖任何 CDN、字体或外链图片。
+纯 HTML + CSS + 少量原生 JS，不依赖任何 CDN、字体或外链图片。https://yyds213236.github.io/hufayang-portfolio/
 
 ## 目录结构
 
