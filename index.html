@@ -573,9 +573,93 @@
     border:1px solid rgba(255,92,53,.28);
     display:flex;
     align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
     gap:12px;
     font-size:13.5px;
     color:var(--ink);
+  }
+  .callout-main{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1;
+    min-width:240px;
+  }
+  .callout-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .report-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:7px 13px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .16s,border-color .16s,background .16s;
+  }
+  .report-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .report-btn.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .report-modal{
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    background:rgba(9,11,16,.76);
+    backdrop-filter:blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .report-modal.on{display:flex}
+  .report-dialog{
+    width:min(1200px,94vw);
+    height:min(88vh,920px);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 24px 80px rgba(0,0,0,.45);
+  }
+  .report-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .report-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .report-head-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .report-frame{
+    flex:1;
+    width:100%;
+    border:0;
+    background:#fff;
   }
   .callout-tag{
     font-family:var(--font-mono);
@@ -1085,8 +1169,14 @@
       </figure>
     </div>
     <div class="callout">
-      <span class="callout-tag">标杆拆解</span>
-      <span>标杆竞品深度拆解：以「暴叔讲留学」为标杆，拆解其人群定位、爆款结构与私域转化链路（完整报告可面试现场展示）。</span>
+      <div class="callout-main">
+        <span class="callout-tag">标杆拆解</span>
+        <span>标杆竞品深度拆解：以「暴叔讲留学」为标杆，拆解其人群定位、爆款结构与私域转化链路。</span>
+      </div>
+      <div class="callout-actions">
+        <button class="report-btn primary" type="button" id="openReportBtn">页内预览报告</button>
+        <a class="report-btn" href="baoshu-analysis.html" target="_blank" rel="noopener">全屏查看 ↗</a>
+      </div>
     </div>
   </section>
 
@@ -1511,6 +1601,20 @@
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
+<!-- 标杆竞品拆解报告弹窗 -->
+<div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-label="暴叔讲留学商业分析报告">
+  <div class="report-dialog">
+    <div class="report-head">
+      <span class="report-title">标杆竞品深度拆解 · 暴叔讲留学</span>
+      <div class="report-head-actions">
+        <a class="report-btn" href="baoshu-analysis.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <button class="report-btn" type="button" id="closeReportBtn" aria-label="关闭报告">✕ 关闭</button>
+      </div>
+    </div>
+    <iframe class="report-frame" id="reportFrame" title="暴叔讲留学商业分析报告"></iframe>
+  </div>
+</div>
+
 <script>
 (function () {
   /* 明暗主题切换 */
@@ -1633,6 +1737,35 @@
       el.classList.add('in');
     });
   }
+
+  /* 竞品拆解报告弹窗 */
+  var reportModal = document.getElementById('reportModal');
+  var reportFrame = document.getElementById('reportFrame');
+  var openReportBtn = document.getElementById('openReportBtn');
+  var closeReportBtn = document.getElementById('closeReportBtn');
+  function openReport() {
+    if (!reportFrame.getAttribute('src')) {
+      reportFrame.setAttribute('src', 'baoshu-analysis.html');
+    }
+    reportModal.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReport() {
+    reportModal.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  if (openReportBtn) openReportBtn.addEventListener('click', openReport);
+  if (closeReportBtn) closeReportBtn.addEventListener('click', closeReport);
+  if (reportModal) {
+    reportModal.addEventListener('click', function (e) {
+      if (e.target === reportModal) closeReport();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && reportModal && reportModal.classList.contains('on')) {
+      closeReport();
+    }
+  });
 })();
 </script>
 </body>

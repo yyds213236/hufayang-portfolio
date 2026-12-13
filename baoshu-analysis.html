@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暴叔讲留学 · 竞品拆解</title>
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F4F7;
+      --border: rgba(15, 23, 42, 0.06);
+      --ink: #111827;
+      --ink-sub: #4B5563;
+      --ink-muted: #6B7280;
+      --blue: #0071E3;
+      --blue-hover: #0062C4;
+      --blue-soft: rgba(0, 113, 227, 0.08);
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --top-glow: linear-gradient(180deg, rgba(168, 178, 255, 0.24) 0%, rgba(245, 246, 248, 0) 100%);
+      --nav-bg: rgba(255, 255, 255, 0.72);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0F17;
+      --surface: #141A24;
+      --surface-soft: #1C2432;
+      --border: rgba(255, 255, 255, 0.08);
+      --ink: #F3F4F6;
+      --ink-sub: #9CA3AF;
+      --ink-muted: #9CA3AF;
+      --blue: #3898FF;
+      --blue-hover: #52A8FF;
+      --blue-soft: rgba(56, 152, 255, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --top-glow: linear-gradient(180deg, rgba(88, 108, 255, 0.18) 0%, rgba(11, 15, 23, 0) 100%);
+      --nav-bg: rgba(20, 26, 36, 0.78);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      background: var(--top-glow);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 吸顶导航 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 58px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-sub);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--blue);
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-theme {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-theme:hover {
+      transform: scale(1.06);
+    }
+
+    .btn-pdf {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-pdf:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* 主容器 */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 44px 24px 88px;
+    }
+
+    .section {
+      margin-top: 72px;
+    }
+
+    .section:first-child {
+      margin-top: 0;
+    }
+
+    /* 大标题 + 右侧两行导语（还原图2构图） */
+    .sec-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .sec-lead {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-sub);
+      max-width: 440px;
+      justify-self: end;
+    }
+
+    /* 4列大圆角卡片 */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-code.is-amber {
+      color: var(--amber);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-stat {
+      margin: 0 0 6px;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+    }
+
+    .card-foot-blue {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      padding-top: 4px;
+    }
+
+    .pill-amber {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber);
+      vertical-align: middle;
+    }
+
+    /* 横向 4 步箭头链（还原图2底部） */
+    .flow-shell {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flow-node {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flow-node strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .flow-node span {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    .flow-arrow {
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .strip-note {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .strip-note strong {
+      color: var(--ink);
+    }
+
+    /* 图表区 */
+    .chart-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .chart-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hbar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hbar-name {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hbar-track {
+      height: 9px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hbar-fill {
+      height: 100%;
+      background: #9CA3AF;
+      border-radius: 999px;
+    }
+
+    .hbar-fill.is-blue {
+      background: var(--blue);
+    }
+
+    .hbar-fill.is-amber {
+      background: var(--amber);
+    }
+
+    .hbar-val {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Tabs (Modern Web Guidance) */
+    .tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      position: relative;
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 3px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 1px;
+    }
+
+    /* Tabpanel 自身严禁 padding/margin/border/background */
+    [role="tabpanel"] {
+      display: block;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    .print-subhead {
+      display: none;
+    }
+
+    /* 可复制模板条卡（1:1 复刻图1） */
+    .tpl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tpl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .tpl-head {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .tpl-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tpl-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .btn-copy {
+      appearance: none;
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.97);
+    }
+
+    .tpl-suit {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 响应式 */
+    @media (max-width: 960px) {
+      .sec-head {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .sec-lead {
+        justify-self: start;
+        max-width: none;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 0 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .container {
+        padding: 28px 14px 64px;
+      }
+      .grid-4,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .tpl-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-copy {
+        align-self: flex-end;
+      }
+      .hbar-row {
+        grid-template-columns: 130px 1fr 38px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      body::before,
+      .topbar,
+      .btn-copy,
+      .tabs-bar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .section {
+        margin-top: 32px;
+      }
+      .card,
+      .flow-shell,
+      .tpl-card {
+        box-shadow: none;
+        border: 1px solid #E5E7EB;
+        break-inside: avoid;
+      }
+      [role="tabpanel"],
+      [role="tabpanel"][hidden] {
+        display: block !important;
+        margin-top: 14px;
+      }
+      .print-subhead {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--blue);
+        margin: 14px 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">暴叔讲留学 · 竞品拆解</div>
+      <div class="nav-right-group">
+        <nav class="nav-links" aria-label="简报导航">
+          <a href="#summary">结论</a>
+          <a href="#audience">受众</a>
+          <a href="#data">数据</a>
+          <a href="#peers">同行</a>
+          <a href="#hooks">开头</a>
+          <a href="#templates">模板</a>
+          <a href="#copy">复刻</a>
+          <a href="#gaps">缺口</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="btn-theme" id="theme-toggle" aria-label="切换深浅色模式" title="切换深浅色模式">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1.5v11a5.5 5.5 0 0 1 0-11z"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-pdf" onclick="window.print()">打印 / PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 结论 -->
+    <section id="summary" class="section">
+      <div class="sec-head">
+        <h1 class="sec-title">暴叔靠什么<br>把钱赚了？</h1>
+        <p class="sec-lead">表面天天免费喊话，背地里把焦虑家长筛进私域，先收千元咨询费，再转几万块的留学申请。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <div class="card-code">S01</div>
+            <div class="card-stat">530.4 万</div>
+            <p class="card-body">抖音主号粉丝量，累计获赞 7,470.8 万，发了 3,034 条视频。</p>
+          </div>
+          <div class="card-foot-blue">近 30 日均赞 2.4 万</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">S02</div>
+            <div class="card-stat">97.9%</div>
+            <p class="card-body">281 条里 275 条一开口就喊“同学们家长们！”，一把抓两代人。</p>
+          </div>
+          <div class="card-foot-blue">仪式感：先浇冷水</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">S03</div>
+            <div class="card-stat">5,582</div>
+            <p class="card-body">平均每条转发比收藏（3,823）高出一大截，爸妈刷完直接甩家庭群。</p>
+          </div>
+          <div class="card-foot-blue">自带传阅属性</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">S04</div>
+            <div class="card-stat">5+ 子号</div>
+            <p class="card-body">主号基本不硬卖，全靠文案里 @ 家庭教育、生涯和企业号接流量。</p>
+          </div>
+          <div class="card-foot-blue">最高单号被 @ 232 次</div>
+        </div>
+      </div>
+
+      <div class="flow-shell">
+        <div class="flow-row">
+          <div class="flow-node">
+            <strong>公域吼醒家长</strong>
+            <span>泼冷水立“话糙理不糙”人设</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>矩阵号分人流</strong>
+            <span>@ 家庭 / 生涯 / 翱孚尤企业号</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>直播连麦挑人</strong>
+            <span>公开问诊，把急着花钱的筛进私域</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>私域卖规划和留学</strong>
+            <span>咨询千元级 · 申请数万 <span class="pill-amber">待核</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-note">
+        <span><strong>背后公司：</strong>杭州翱孚尤教育科技（法人黄旦，2014 年成立，实缴 60 万，有自费留学中介资质；早期合作雅智留学）</span>
+        <span class="pill-amber">实际合同签给谁、官方准确报价 待核</span>
+      </div>
+    </section>
+
+    <!-- 2. 受众 -->
+    <section id="audience" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">谁最爱看<br>他的内容？</h2>
+        <p class="sec-lead">281 条里 275 条喊“同学们家长们”。看视频的近七成是年轻人，真正掏钱拍板的是背后的精致妈妈和资深中产。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <div class="card-code">A01</div>
+            <h3 class="card-title">高三普娃妈 · 陈淑芬</h3>
+            <p class="card-body">孩子分数卡在线上，复读怕崩、读三本怕失业。半夜泡脚蹲直播，只想拿半辈子积蓄给娃买张不啃老的安全票。</p>
+          </div>
+          <div class="card-foot-blue">需要：靠谱兜底出路</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">A02</div>
+            <h3 class="card-title">考研落榜生 · 周子豪</h3>
+            <p class="card-body">双非大四怕毕业拿四千，二战又怕再落榜。白天刷攻略、半夜查马来韩国学费，转给爸妈求掏钱。</p>
+          </div>
+          <div class="card-foot-blue">需要：低成本翻盘</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">A03</div>
+            <h3 class="card-title">浙江小厂老板 · 张建国</h3>
+            <p class="card-body">不差几十万，就怕爱玩的娃去水校被骗、酒桌上掉价。刷到干货转给老婆，顺手让助理问价格。</p>
+          </div>
+          <div class="card-foot-blue">需要：省心体面文凭</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">A04</div>
+            <h3 class="card-title">35 岁怕裁员 · 李维</h3>
+            <p class="card-body">地铁刷裁员帖心里发慌，想借海外蓝领或大龄读研给全家换活路。算账极细，加了微信还在观望。</p>
+          </div>
+          <div class="card-foot-blue">需要：能回本的活路</div>
+        </div>
+      </div>
+
+      <!-- 八大消费人群占比 -->
+      <div class="card" style="margin-top: 18px;">
+        <div>
+          <h3 class="chart-title">八大消费人群占比 <span class="chart-sub">GenZ 居多，占比 29.6%</span></h3>
+          <div style="overflow-x: auto;">
+            <svg viewBox="0 0 880 212" style="width: 100%; min-width: 600px; display: block;" role="img" aria-label="八大消费人群占比柱状图：GenZ 29.6%，新锐白领 25.1%，小镇青年 15.2%，精致妈妈 9.2%，资深中产 8.9%，都市蓝领 6.9%，小镇中老年 3%，都市银发 2%">
+              <!-- 虚线网格 0% ~ 30% -->
+              <line x1="46" y1="24" x2="860" y2="24" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="49" x2="860" y2="49" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="74" x2="860" y2="74" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="99" x2="860" y2="99" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="124" x2="860" y2="124" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="149" x2="860" y2="149" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="46" y1="174" x2="860" y2="174" stroke="currentColor" stroke-opacity="0.18" />
+
+              <!-- Y轴刻度 -->
+              <text x="38" y="28" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">30%</text>
+              <text x="38" y="53" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">25%</text>
+              <text x="38" y="78" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">20%</text>
+              <text x="38" y="103" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">15%</text>
+              <text x="38" y="128" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">10%</text>
+              <text x="38" y="153" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">5%</text>
+              <text x="38" y="178" text-anchor="end" font-size="11" fill="currentColor" opacity="0.55">0%</text>
+
+              <!-- 1. GenZ 29.6% -->
+              <rect x="82" y="26" width="32" height="148" rx="4" fill="#0071E3" />
+              <text x="98" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0071E3">29.6%</text>
+              <text x="98" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" opacity="0.85">GenZ</text>
+
+              <!-- 2. 新锐白领 25.1% -->
+              <rect x="184" y="48.5" width="32" height="125.5" rx="4" fill="#0071E3" />
+              <text x="200" y="40.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.85">25.1%</text>
+              <text x="200" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">新锐白领</text>
+
+              <!-- 3. 小镇青年 15.2% -->
+              <rect x="286" y="98" width="32" height="76" rx="4" fill="#0071E3" />
+              <text x="302" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.85">15.2%</text>
+              <text x="302" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">小镇青年</text>
+
+              <!-- 4. 精致妈妈 9.2% -->
+              <rect x="388" y="128" width="32" height="46" rx="4" fill="#5B9BF0" />
+              <text x="404" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.85">9.2%</text>
+              <text x="404" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">精致妈妈</text>
+
+              <!-- 5. 资深中产 8.9% -->
+              <rect x="490" y="129.5" width="32" height="44.5" rx="4" fill="#5B9BF0" />
+              <text x="506" y="121.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.85">8.9%</text>
+              <text x="506" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">资深中产</text>
+
+              <!-- 6. 都市蓝领 6.9% -->
+              <rect x="592" y="139.5" width="32" height="34.5" rx="4" fill="#9CA3AF" />
+              <text x="608" y="131.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.75">6.9%</text>
+              <text x="608" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">都市蓝领</text>
+
+              <!-- 7. 小镇中老年 3% -->
+              <rect x="694" y="159" width="32" height="15" rx="4" fill="#9CA3AF" />
+              <text x="710" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.75">3%</text>
+              <text x="710" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">小镇中老年</text>
+
+              <!-- 8. 都市银发 2% -->
+              <rect x="796" y="164" width="32" height="10" rx="4" fill="#9CA3AF" />
+              <text x="812" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.75">2%</text>
+              <text x="812" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7">都市银发</text>
+            </svg>
+          </div>
+        </div>
+        <div class="card-foot-blue">年轻流量盘占 69.9%（GenZ + 新锐白领 + 小镇青年），核心付费家长盘占 21.1%（精致妈妈 + 资深中产 + 小镇中老年）——年轻人刷完转给家里，爸妈拍板掏钱。</div>
+      </div>
+
+      <div class="flow-shell">
+        <div class="flow-row">
+          <div class="flow-node">
+            <strong>分数卡线</strong>
+            <span>上不去、下不来</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>信息不透明</strong>
+            <span>怕黑中介坑几十万</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>家里意见打架</strong>
+            <span>买房还是送出去</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node">
+            <strong>想买确定感</strong>
+            <span>找明白人算清大账</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip-note">
+        <span><strong>掏钱心理（定价铁律）：</strong>爸妈对自己抠门，但对娃的出路走的是<strong>“爱与亏欠 + 未来几十年回报账”</strong>——千万别卖成几十块的便宜网课。</span>
+      </div>
+    </section>
+
+    <!-- 3. 数据 -->
+    <section id="data" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">为什么他<br>一直能爆？</h2>
+        <p class="sec-lead">别人都在卷 30 秒短平快，他反而靠 2 到 3 分钟的“算账长口播”拿高赞，而且观众看完爱往家庭群里甩。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3 class="chart-title">矩阵 @ 导流排行 <span class="chart-sub">281 条实测</span></h3>
+            <div class="hbar-list">
+              <div class="hbar-row">
+                <div class="hbar-name">@暴叔讲家庭教育</div>
+                <div class="hbar-track"><div class="hbar-fill is-blue" style="width: 100%;"></div></div>
+                <div class="hbar-val">232</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name">@暴叔讲生涯规划</div>
+                <div class="hbar-track"><div class="hbar-fill is-blue" style="width: 72.8%;"></div></div>
+                <div class="hbar-val">169</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name"><strong>@暴叔讲升学规划（企业号）</strong></div>
+                <div class="hbar-track"><div class="hbar-fill is-blue" style="width: 69.4%;"></div></div>
+                <div class="hbar-val">161</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name">@暴叔讲留学规划</div>
+                <div class="hbar-track"><div class="hbar-fill" style="width: 39.2%;"></div></div>
+                <div class="hbar-val">91</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name">@暴叔讲升学规划（翱孚尤）</div>
+                <div class="hbar-track"><div class="hbar-fill" style="width: 29.7%;"></div></div>
+                <div class="hbar-val">69</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name">@暴叔小助手（叶子）·客服</div>
+                <div class="hbar-track"><div class="hbar-fill is-amber" style="width: 5.6%;"></div></div>
+                <div class="hbar-val">13</div>
+              </div>
+              <div class="hbar-row">
+                <div class="hbar-name">@张雪峰老师 · 破圈联动</div>
+                <div class="hbar-track"><div class="hbar-fill" style="width: 3.9%;"></div></div>
+                <div class="hbar-val">9</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot-blue">主号立人设，子号接不同人群</div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 class="chart-title">越长越爱看（时长 vs 均赞） <span class="chart-sub">平均 107 秒</span></h3>
+            <svg viewBox="0 0 420 205" width="100%" role="img" aria-label="不同时长分段的平均点赞柱状图">
+              <line x1="36" y1="24" x2="405" y2="24" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="36" y1="74" x2="405" y2="74" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="36" y1="124" x2="405" y2="124" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3" />
+              <line x1="36" y1="170" x2="405" y2="170" stroke="currentColor" stroke-opacity="0.18" />
+
+              <rect x="52" y="36" width="42" height="134" rx="6" fill="#9CA3AF" />
+              <text x="73" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">23,823</text>
+              <text x="73" y="186" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">&lt;30s</text>
+              <text x="73" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">24条</text>
+
+              <rect x="124" y="92" width="42" height="78" rx="6" fill="#9CA3AF" />
+              <text x="145" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">13,800</text>
+              <text x="145" y="186" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">30-60s</text>
+              <text x="145" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">48条</text>
+
+              <rect x="196" y="79" width="42" height="91" rx="6" fill="#9CA3AF" />
+              <text x="217" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">16,235</text>
+              <text x="217" y="186" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">60-120s</text>
+              <text x="217" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">118条</text>
+
+              <rect x="268" y="43" width="42" height="127" rx="6" fill="#0071E3" />
+              <text x="289" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">22,605</text>
+              <text x="289" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">120-180s</text>
+              <text x="289" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">61条</text>
+
+              <rect x="340" y="39" width="42" height="131" rx="6" fill="#0071E3" />
+              <text x="361" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">23,302</text>
+              <text x="361" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">&gt;180s</text>
+              <text x="361" y="200" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">30条</text>
+            </svg>
+          </div>
+          <div class="card-foot-blue">2–3 分钟深度算账显著跑赢 30–60 秒短视频</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card">
+          <div>
+            <div class="card-code">代表爆款 01</div>
+            <h3 class="card-title">《有意思的专业》</h3>
+            <p class="card-body">100.6 秒，点赞 8.94 万、转发 8.33 万。家长看完直接转发给孩子或家族群。</p>
+          </div>
+          <div class="card-foot-blue">转赞比 0.93（极高传阅）</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">代表爆款 02</div>
+            <h3 class="card-title">《张雪峰老师离开人间》</h3>
+            <p class="card-body">540 秒长视频，点赞 23.07 万、转发 4.32 万。2026 年顺势接住泛升学宏观大流量。</p>
+          </div>
+          <div class="card-foot-blue">TOP2 破圈节点</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">代表爆款 03</div>
+            <h3 class="card-title">《考研和留学，你选哪个？》</h3>
+            <p class="card-body">47.9 秒，点赞 18.40 万。直接切中大学大三大四最纠结的分流路口。</p>
+          </div>
+          <div class="card-foot-blue">精准分流双非考生</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 同行 -->
+    <section id="peers" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">跟同行比，<br>他赢在哪？</h2>
+        <p class="sec-lead">大厂卖安稳、高端卖藤校，暴叔专挑中间最焦虑的普通家庭，把“留学”讲成了“算账找出路”。</p>
+      </div>
+
+      <div class="tabs-bar" focusgroup="tablist nomemory" role="tablist" aria-label="三类竞品切换">
+        <button type="button" class="tab-btn" role="tab" id="tab-peer-1" aria-selected="true" aria-controls="panel-peer-1" focusgroupstart>垂类同行（5家）</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-peer-2" aria-selected="false" aria-controls="panel-peer-2">替代出路（4条）</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-peer-3" aria-selected="false" aria-controls="panel-peer-3">跨界抄作业（3类）</button>
+      </div>
+
+      <div role="tabpanel" id="panel-peer-1" aria-labelledby="tab-peer-1">
+        <div class="print-subhead">垂类同行（5家）</div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-code">传统大厂</div>
+              <h3 class="card-title">新东方 / 启德留学</h3>
+              <p class="card-body">卖“正规资质 + 不跑路 + 考培申请一条龙”。常规 1–8 万+，流程标准，但少了一点个人 IP 情绪温度。</p>
+            </div>
+            <div class="card-foot-blue">打法：专攻个人 IP 缺乏合同保障</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">高端导师制</div>
+              <h3 class="card-title">棕榈大道</h3>
+              <p class="card-body">卖“4对1 海外同专业导师”。硕博 4–6 万起、美本长线 10–20 万，专做高净值冲 Top30/50 家庭。</p>
+            </div>
+            <div class="card-foot-blue">打法：名校导师解决信任痛点</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">国内高报标杆</div>
+              <h3 class="card-title">峰学蔚来</h3>
+              <p class="card-body">99–599 元大类课，8,999–17,999 元高报卡，明码标价。暴叔就是它的“留学+全盘出路变体”。</p>
+            </div>
+            <div class="card-foot-blue">打法：实用就业视角接海量普娃</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">精品强人设 · 33.8万粉</div>
+              <h3 class="card-title">留学韩老师 / 亮哥留学</h3>
+              <p class="card-body">UCL 数学、哈佛前招生委员背书。“凭良心说真话”，专截流被大厂画饼或被暴叔激进方案吓到的家庭。</p>
+            </div>
+            <div class="card-foot-blue">打法：真履历 + 固定时间直播答疑</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">高效干货 · 32万 / 82.9万粉</div>
+              <h3 class="card-title">跟着Siri / 曹老板说留学</h3>
+              <p class="card-body">Siri 近 30 日均赞 6,226，“快狠准”抓华南家长；曹老板主打“申更好、录更早、花更少”高校渠道。</p>
+            </div>
+            <div class="card-foot-blue">打法：两行大字标题 + 实拍避坑</div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-peer-2" aria-labelledby="tab-peer-2" hidden="until-found">
+        <div class="print-subhead">替代出路（4条）</div>
+        <div class="grid-4">
+          <div class="card">
+            <div>
+              <div class="card-code">替代 01</div>
+              <h3 class="card-title">国内高考志愿填报</h3>
+              <p class="card-body">不用出国吃苦，花 0.9–1.8 万买高报服务，比留学省一个数量级。缺点是分数上限被锁死。</p>
+            </div>
+            <div class="card-foot-blue">门槛：预算不够年均 30 万</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">替代 02</div>
+              <h3 class="card-title">中外合作办学（4+0 / 2+2）</h3>
+              <p class="card-body">宁诺、西浦等全英文教学，前 2–4 年留国内缓冲，兼顾校园安全与海外文凭。</p>
+            </div>
+            <div class="card-foot-blue">门槛：摸到一本线 + 年学费 10 万+</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">替代 03</div>
+              <h3 class="card-title">国内考研 / 考公 / 专升本</h3>
+              <p class="card-body">长辈最认可、花钱最少，但备考加读研要 3–4 年，二战风险极高、上岸太卷。</p>
+            </div>
+            <div class="card-foot-blue">门槛：孩子能啃应试、不急着毕业</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">替代 04</div>
+              <h3 class="card-title">语培 + 自己 DIY 申请</h3>
+              <p class="card-body">省下 2–5 万中介费，只花几千改文书。但普娃英语底子不够，自己啃官网容易搞砸。</p>
+            </div>
+            <div class="card-foot-blue">门槛：学生英语好、自驱力强</div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-peer-3" aria-labelledby="tab-peer-3" hidden="until-found">
+        <div class="print-subhead">跨界抄作业（3类）</div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-code">跨界 01</div>
+              <h3 class="card-title">青春期亲子沟通号</h3>
+              <p class="card-body">同打 40–50 岁爸妈“亲密关系账”。开头直接还原“妈我不想考了”吵架现场，爸妈一秒停住。</p>
+            </div>
+            <div class="card-foot-blue">抄法：放 5 秒真实母子冲突对话</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">跨界 02</div>
+              <h3 class="card-title">宏观就业趋势号</h3>
+              <p class="card-body">同打担心娃进错行的“自我投资账”。白板大字卡 + 新闻截屏直接用红笔圈岗位的真实薪资。</p>
+            </div>
+            <div class="card-foot-blue">抄法：拍某国紧缺岗位和起薪表</div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-code">跨界 03</div>
+              <h3 class="card-title">家庭教育财商号</h3>
+              <p class="card-body">同打纠结“买房还是留学”的掌勺家长。画面左右分栏算大账，天生自带转发给老公商量的基因。</p>
+            </div>
+            <div class="card-foot-blue">抄法：两代人真金白银算账对比</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 开头 -->
+    <section id="hooks" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">最抓人的<br>4 句开头</h2>
+        <p class="sec-lead">上来不讲大道理，直接帮爸妈算一笔扎心账，刷到 3 秒手就停住了。</p>
+      </div>
+
+      <div class="tpl-stack">
+        <div class="tpl-card">
+          <div class="tpl-head">高三卡线算账开头</div>
+          <div class="tpl-box">
+            <p class="tpl-text">“同学们家长们！孩子考了 430 分，花几十万去读个民办三本，四年后出来照样月薪三千，这笔账你算过没有？”</p>
+            <button type="button" class="btn-copy" data-copy="同学们家长们！孩子考了 430 分，花几十万去读个民办三本，四年后出来照样月薪三千，这笔账你算过没有？">复制</button>
+          </div>
+          <div class="tpl-suit">适合：孩子模考卡在本科/一本线上下、正在纠结复读还是读三本的家庭。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">破除老黄历开头</div>
+          <div class="tpl-box">
+            <p class="tpl-text">“我理解大家都想要稳一点，但最怕的不是孩子底子差，而是家长拿着老黄历在给孩子做决定。”</p>
+            <button type="button" class="btn-copy" data-copy="我理解大家都想要稳一点，但最怕的不是孩子底子差，而是家长拿着老黄历在给孩子做决定。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：没出过国、在抖音和线下机构之间来回打听怕被坑的家长。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">选错专业预警开头</div>
+          <div class="tpl-box">
+            <p class="tpl-text">“学历可能会贬值，但如果你连专业和行业风向都选错了，那真是花了钱还要吃二遍苦。”</p>
+            <button type="button" class="btn-copy" data-copy="学历可能会贬值，但如果你连专业和行业风向都选错了，那真是花了钱还要吃二遍苦。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：怕孩子毕业找不到工作、或担心热门专业被 AI 替代的家庭。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">买房 vs 留学大账开头</div>
+          <div class="tpl-box">
+            <p class="tpl-text">“三百万给孩子留学还是留着买房？房子可能会跌，但装在孩子脑子里的见识和退路谁也抢不走。”</p>
+            <button type="button" class="btn-copy" data-copy="三百万给孩子留学还是留着买房？房子可能会跌，但装在孩子脑子里的见识和退路谁也抢不走。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：家里长辈反对花钱出国、认为不如留着买房当嫁妆/婚房的家庭。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 模板（1:1 复刻图1） -->
+    <section id="templates" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">拿来就能用的<br>4 套脚本模板</h2>
+        <p class="sec-lead">把暴叔和跨界爆款拆成填空题，把括号里换成咱家真实案例就能直接拍。</p>
+      </div>
+
+      <div class="tpl-stack">
+        <div class="tpl-card">
+          <div class="tpl-head">算账扎心模板</div>
+          <div class="tpl-box">
+            <p class="tpl-text">同学们家长们！孩子【具体分数/学历】，花【一笔钱】去走【常规老路】，【几年】后出来照样【残酷结果】，这笔账你算过没有？</p>
+            <button type="button" class="btn-copy" data-copy="同学们家长们！孩子【具体分数/学历】，花【一笔钱】去走【常规老路】，【几年】后出来照样【残酷结果】，这笔账你算过没有？">复制</button>
+          </div>
+          <div class="tpl-suit">适合：高二高三普娃、专升本/双非大四生，拉高家长转发率。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">打破老黄历模板</div>
+          <div class="tpl-box">
+            <p class="tpl-text">我理解大家都想要【稳一点的心理诉求】，但现在最怕的不是孩子【表面短板】，而是家长还拿着【十年前旧认知】在替孩子做决定。</p>
+            <button type="button" class="btn-copy" data-copy="我理解大家都想要【稳一点的心理诉求】，但现在最怕的不是孩子【表面短板】，而是家长还拿着【十年前旧认知】在替孩子做决定。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：劝说固执家长、破除“非国内名校不可”的传统执念。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">二选一大账模板</div>
+          <div class="tpl-box">
+            <p class="tpl-text">手上有【一笔预算】，到底是【方案A：买房/留国内】还是【方案B：换赛道出国】？【方案A】可能会【潜在贬值风险】，但【方案B】装进脑子里的【核心退路】谁也抢不走。</p>
+            <button type="button" class="btn-copy" data-copy="手上有【一笔预算】，到底是【方案A：买房/留国内】还是【方案B：换赛道出国】？【方案A】可能会【潜在贬值风险】，但【方案B】装进脑子里的【核心退路】谁也抢不走。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：全家意见不合、需要老婆转给老公一起算大账的选题。</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">真话圈画模板</div>
+          <div class="tpl-box">
+            <p class="tpl-text">别听那些机构瞎画饼，把【官方政策原文 / 真实薪资表】拍给你看：想要稳拿【目标结果】，必须卡住【硬性门槛】，差一条都别交钱。</p>
+            <button type="button" class="btn-copy" data-copy="别听那些机构瞎画饼，把【官方政策原文 / 真实薪资表】拍给你看：想要稳拿【目标结果】，必须卡住【硬性门槛】，差一条都别交钱。">复制</button>
+          </div>
+          <div class="tpl-suit">适合：建立专业信任，专门截流被情绪号吓到、想找踏实顾问的客户。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 复刻 -->
+    <section id="copy" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">咱们怎么<br>抄作业？</h2>
+        <p class="sec-lead">只抄他跑通的 4 个好招，画大饼和激进承诺那套碰都别碰。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <div class="card-code">R01</div>
+            <h3 class="card-title">90–150 秒算账口播</h3>
+            <p class="card-body">学《有意思的专业》（转赞比 0.93），前 3 秒点人群痛点，把视频做成爸妈能甩给配偶的社交货币。</p>
+          </div>
+          <div class="card-foot-blue">先补：各国费用与回本周期表</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">R02</div>
+            <h3 class="card-title">截屏圈画真文件</h3>
+            <p class="card-body">学韩老师和经济趋势号，顶部常驻双色主张 + 底部红黄高亮，用真政策和真案例对冲纯情绪吼叫。</p>
+          </div>
+          <div class="card-foot-blue">先补：脱敏 Offer 和签证通过单</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">R03</div>
+            <h3 class="card-title">5 秒冲突原声开头</h3>
+            <p class="card-body">学亲子沟通号，先放 5 秒家长真实吵架或连麦原话，再给 1–2 个落地方案，自然带出 1对1 诊断。</p>
+          </div>
+          <div class="card-foot-blue">先补：20 个真实家长原话问题</div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code">R04</div>
+            <h3 class="card-title">主号破圈 + 子号接单</h3>
+            <p class="card-body">学暴叔 5 大矩阵号 @ 导流法，主号立人设别发硬广，让语培、高中、本科流量各回各家。</p>
+          </div>
+          <div class="card-foot-blue">先补：矩阵分工与私域接待话术</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 缺口 -->
+    <section id="gaps" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title">还有 4 笔账<br>没查透</h2>
+        <p class="sec-lead">公开资料看不到他的真实里子，这 4 件事不瞎猜，后续有条件再核。</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <div class="card-code is-amber">G01 · 待核</div>
+            <h3 class="card-title">真实报价和利润</h3>
+            <p class="card-body">只有网传千元咨询费和行业区间，缺杭州翱孚尤官方真实价目表和各产品收入占比，算不出净利。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code is-amber">G02 · 待核</div>
+            <h3 class="card-title">合同主体与下签率</h3>
+            <p class="card-body">没看到真实签约合同，低分出国/工签路径的真实下签率和客诉比例不明，别盲目学他激进承诺。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code is-amber">G03 · 缺口</div>
+            <h3 class="card-title">281 条逐字稿为空</h3>
+            <p class="card-body">飞书表「逐字稿」列全空。建议挑 TOP20 里 5 条转写文字，直接拆出他每 15 秒一个钩子的节奏。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-code is-amber">G04 · 待核</div>
+            <h3 class="card-title">私域真实转化率</h3>
+            <p class="card-body">公域转发和评论极猛，但不知道每万次播放能加多少微信、最终签几单，高播放不等于高利润。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // 1. 深浅色模式切换
+      const themeBtn = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+        });
+      }
+
+      // 2. Accessible Tabs (Modern Web Guidance)
+      function activateTab(tabBtn, moveFocus) {
+        const bar = tabBtn.closest('[role="tablist"]');
+        if (!bar) return;
+        const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+        tabs.forEach((btn) => {
+          const isTarget = btn === tabBtn;
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) {
+            if (isTarget) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', 'until-found');
+          }
+        });
+        if (moveFocus) tabBtn.focus();
+      }
+
+      document.querySelectorAll('[role="tablist"]').forEach((bar) => {
+        const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => activateTab(btn, false));
+          btn.addEventListener('keydown', (e) => {
+            const idx = tabs.indexOf(btn);
+            let nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              activateTab(tabs[nextIdx], true);
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+        panel.addEventListener('beforematch', () => {
+          const tabId = panel.getAttribute('aria-labelledby');
+          const tabBtn = tabId ? document.getElementById(tabId) : null;
+          if (tabBtn) activateTab(tabBtn, false);
+        });
+      });
+
+      // 3. 一键复制
+      document.querySelectorAll('.btn-copy').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy') || '';
+          const orig = btn.textContent;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            btn.textContent = '已复制';
+          } catch (_) {
+            btn.textContent = '复制失败';
+          }
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
