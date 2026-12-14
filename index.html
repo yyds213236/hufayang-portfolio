@@ -1174,7 +1174,7 @@
         <span>标杆竞品深度拆解：以「暴叔讲留学」为标杆，拆解其人群定位、爆款结构与私域转化链路。</span>
       </div>
       <div class="callout-actions">
-        <button class="report-btn primary" type="button" id="openReportBtn">页内预览报告</button>
+        <button class="report-btn primary" type="button" id="openReportBtn" data-modal-url="baoshu-analysis.html" data-modal-title="标杆竞品深度拆解 · 暴叔讲留学">页内预览报告</button>
         <a class="report-btn" href="baoshu-analysis.html" target="_blank" rel="noopener">全屏查看 ↗</a>
       </div>
     </div>
@@ -1411,6 +1411,17 @@
     </div>
   </section>
 
+  <div class="callout" style="margin:26px 0 6px">
+    <div class="callout-main">
+      <span class="callout-tag">IP #02</span>
+      <span><strong>老王体能康复 · 运动康复垂类 IP 项目复盘</strong>（2025.03–08｜独立负责选题/脚本/拍剪｜5 个月涨粉 8000+｜5 条代表作近 5w 赞｜短视频带货占 84.2%）</span>
+    </div>
+    <div class="callout-actions">
+      <button class="report-btn primary" type="button" data-modal-url="laowang-ip.html" data-modal-title="IP #02 · 老王体能康复项目复盘">页内预览项目</button>
+      <a class="report-btn" href="laowang-ip.html" target="_blank" rel="noopener">全屏查看 ↗</a>
+    </div>
+  </div>
+
   <!-- PART III -->
   <div class="part-banner">
     <span class="part-badge">PART 03</span>
@@ -1605,9 +1616,9 @@
 <div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-label="暴叔讲留学商业分析报告">
   <div class="report-dialog">
     <div class="report-head">
-      <span class="report-title">标杆竞品深度拆解 · 暴叔讲留学</span>
+      <span class="report-title" id="reportModalTitle">标杆竞品深度拆解 · 暴叔讲留学</span>
       <div class="report-head-actions">
-        <a class="report-btn" href="baoshu-analysis.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <a class="report-btn" id="reportExternalLink" href="baoshu-analysis.html" target="_blank" rel="noopener">新窗口打开 ↗</a>
         <button class="report-btn" type="button" id="closeReportBtn" aria-label="关闭报告">✕ 关闭</button>
       </div>
     </div>
@@ -1738,14 +1749,17 @@
     });
   }
 
-  /* 竞品拆解报告弹窗 */
+  /* 通用项目/报告弹窗 */
   var reportModal = document.getElementById('reportModal');
   var reportFrame = document.getElementById('reportFrame');
-  var openReportBtn = document.getElementById('openReportBtn');
+  var reportModalTitle = document.getElementById('reportModalTitle');
+  var reportExternalLink = document.getElementById('reportExternalLink');
   var closeReportBtn = document.getElementById('closeReportBtn');
-  function openReport() {
-    if (!reportFrame.getAttribute('src')) {
-      reportFrame.setAttribute('src', 'baoshu-analysis.html');
+  function openReport(url, title) {
+    if (reportModalTitle && title) reportModalTitle.textContent = title;
+    if (reportExternalLink && url) reportExternalLink.setAttribute('href', url);
+    if (url && reportFrame.getAttribute('src') !== url) {
+      reportFrame.setAttribute('src', url);
     }
     reportModal.classList.add('on');
     document.body.style.overflow = 'hidden';
@@ -1754,7 +1768,11 @@
     reportModal.classList.remove('on');
     document.body.style.overflow = '';
   }
-  if (openReportBtn) openReportBtn.addEventListener('click', openReport);
+  Array.prototype.slice.call(document.querySelectorAll('[data-modal-url]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openReport(btn.getAttribute('data-modal-url'), btn.getAttribute('data-modal-title'));
+    });
+  });
   if (closeReportBtn) closeReportBtn.addEventListener('click', closeReport);
   if (reportModal) {
     reportModal.addEventListener('click', function (e) {
