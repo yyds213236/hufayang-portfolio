@@ -567,16 +567,16 @@
   /* 备注提示条 */
   .callout{
     margin-top:18px;
-    padding:14px 18px;
+    padding:15px 18px;
     border-radius:12px;
     background:var(--accent-soft);
-    border:1px solid rgba(255,92,53,.28);
+    border:1.5px solid rgba(224,71,36,.42);
     display:flex;
     align-items:center;
     justify-content:space-between;
     flex-wrap:wrap;
     gap:12px;
-    font-size:13.5px;
+    font-size:13.8px;
     color:var(--ink);
   }
   .callout-main{
@@ -596,13 +596,13 @@
     display:inline-flex;
     align-items:center;
     gap:5px;
-    padding:7px 13px;
-    border-radius:8px;
-    border:1px solid var(--line);
-    background:var(--surface);
+    padding:8px 15px;
+    border-radius:9px;
+    border:1px solid var(--line-strong);
+    background:var(--card);
     color:var(--ink);
-    font-size:12.5px;
-    font-weight:600;
+    font-size:13px;
+    font-weight:700;
     text-decoration:none;
     cursor:pointer;
     transition:transform .16s,border-color .16s,background .16s;
@@ -612,6 +612,123 @@
     background:var(--accent);
     border-color:var(--accent);
     color:#fff;
+    box-shadow:0 6px 18px rgba(224,71,36,.24);
+  }
+  /* 第二个 IP 醒目精选大卡片 */
+  .ip-feature{
+    display:grid;
+    grid-template-columns:1.2fr .95fr;
+    gap:26px;
+    align-items:center;
+    padding:28px 30px;
+    border-radius:20px;
+    border:2px solid var(--accent);
+    background:linear-gradient(135deg,var(--accent-soft),var(--card) 58%);
+    box-shadow:0 18px 44px rgba(224,71,36,.14);
+  }
+  .ip-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    font-weight:700;
+    color:#fff;
+    background:var(--accent);
+    padding:4px 10px;
+    border-radius:999px;
+    letter-spacing:.04em;
+    margin-bottom:12px;
+  }
+  .ip-title{
+    margin:0 0 8px;
+    font-size:24px;
+    line-height:1.25;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .ip-sub{
+    margin:0 0 14px;
+    font-size:13.8px;
+    color:var(--body);
+    line-height:1.7;
+  }
+  .ip-stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .ip-stat{
+    padding:6px 11px;
+    border-radius:9px;
+    background:var(--card);
+    border:1px solid var(--line-strong);
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .ip-stat b{color:var(--accent)}
+  .ip-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .ip-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:12px 22px;
+    border-radius:10px;
+    font-size:14.5px;
+    font-weight:700;
+    cursor:pointer;
+    border:1.5px solid var(--line-strong);
+    background:var(--card);
+    color:var(--ink);
+    text-decoration:none;
+    transition:transform .16s,box-shadow .16s,border-color .16s;
+  }
+  .ip-cta:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .ip-cta.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+    box-shadow:0 10px 26px rgba(224,71,36,.32);
+  }
+  .ip-thumbs{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;
+    cursor:pointer;
+  }
+  .ip-thumb{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    border:1.5px solid var(--line-strong);
+    background:#0b0f17;
+    aspect-ratio:9/16;
+    box-shadow:0 10px 24px rgba(15,23,42,.12);
+    transition:transform .2s;
+  }
+  .ip-thumbs:hover .ip-thumb{transform:translateY(-3px)}
+  .ip-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ip-thumb-tag{
+    position:absolute;
+    left:6px;right:6px;bottom:6px;
+    padding:3px 6px;
+    border-radius:6px;
+    background:rgba(9,11,16,.78);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    text-align:center;
+    backdrop-filter:blur(4px);
+  }
+  @media(max-width:860px){
+    .ip-feature{grid-template-columns:1fr;padding:20px}
+    .ip-title{font-size:20px}
   }
   .report-modal{
     position:fixed;
@@ -961,6 +1078,7 @@
       <a href="#s3"><span>03</span>竞品分析</a>
       <a href="#s4"><span>04</span>爆款作品</a>
       <a href="#s5"><span>05</span>爆款拆解</a>
+      <a href="#ip2"><span>IP2</span>老王康复</a>
       <a href="#s6"><span>06</span>选题库</a>
       <a href="#s7"><span>07</span>素材库</a>
       <a href="#s8"><span>08</span>学习库</a>
@@ -990,6 +1108,7 @@
       <div class="hero-actions">
         <a class="btn-primary" href="#s4">直达 8 条爆款作品 →</a>
         <a class="btn-ghost" href="#s5">看 3 条深度复盘</a>
+        <a class="btn-ghost" href="#ip2">看第二 IP：老王体能康复</a>
         <a class="btn-ghost" href="#s9">看自建 AI 工作台</a>
       </div>
     </div>
@@ -1411,16 +1530,40 @@
     </div>
   </section>
 
-  <div class="callout" style="margin:26px 0 6px">
-    <div class="callout-main">
-      <span class="callout-tag">IP #02</span>
-      <span><strong>老王体能康复 · 运动康复垂类 IP 项目复盘</strong>（2025.03–08｜独立负责选题/脚本/拍剪｜5 个月涨粉 8000+｜5 条代表作近 5w 赞｜短视频带货占 84.2%）</span>
+  <!-- IP #02 精选大卡片 -->
+  <section class="sec reveal" id="ip2">
+    <div class="ip-feature">
+      <div>
+        <span class="ip-kicker">SECOND IP PROJECT · 第二个操盘项目</span>
+        <h2 class="ip-title">老王体能康复 · 运动康复 IP 完整复盘</h2>
+        <p class="ip-sub">2025.03 – 2025.08｜北京旭晖体育文化有限公司｜独立负责选题策划、脚本撰写、实拍与剪辑包装，包含受众画像、8 大合集流量结构、5 条爆款实拍拆解及商业带货模式。</p>
+        <div class="ip-stats">
+          <span class="ip-stat">5 个月涨粉 <b>8000+</b></span>
+          <span class="ip-stat">账号最高 <b>3.2w</b> 赞</span>
+          <span class="ip-stat">5 条代表作近 <b>5w</b> 赞</span>
+          <span class="ip-stat">短视频带货占 <b>84.2%</b></span>
+        </div>
+        <div class="ip-actions">
+          <button class="ip-cta primary" type="button" data-modal-url="laowang-ip.html" data-modal-title="IP #02 · 老王体能康复项目复盘">点击页内预览完整项目 →</button>
+          <a class="ip-cta" href="laowang-ip.html" target="_blank" rel="noopener">新窗口全屏打开 ↗</a>
+        </div>
+      </div>
+      <div class="ip-thumbs" role="button" tabindex="0" aria-label="点击预览老王体能康复项目" data-modal-url="laowang-ip.html" data-modal-title="IP #02 · 老王体能康复项目复盘">
+        <div class="ip-thumb">
+          <img src="assets/laowang-v1.jpg" alt="老王体能康复爆款：最不推荐的四个力量训练动作" loading="lazy">
+          <span class="ip-thumb-tag">1.8w 赞 · 避坑示范</span>
+        </div>
+        <div class="ip-thumb">
+          <img src="assets/laowang-v2.jpg" alt="老王体能康复爆款：兄得姐妹们，你们这么会，我还怎么卖课" loading="lazy">
+          <span class="ip-thumb-tag">1.1w 赞 · 深蹲纠错</span>
+        </div>
+        <div class="ip-thumb">
+          <img src="assets/laowang-v4.jpg" alt="老王体能康复爆款：练背的兄弟姐妹们，你们可太会了" loading="lazy">
+          <span class="ip-thumb-tag">7770 赞 · 练背准备</span>
+        </div>
+      </div>
     </div>
-    <div class="callout-actions">
-      <button class="report-btn primary" type="button" data-modal-url="laowang-ip.html" data-modal-title="IP #02 · 老王体能康复项目复盘">页内预览项目</button>
-      <a class="report-btn" href="laowang-ip.html" target="_blank" rel="noopener">全屏查看 ↗</a>
-    </div>
-  </div>
+  </section>
 
   <!-- PART III -->
   <div class="part-banner">
