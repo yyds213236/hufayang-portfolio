@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>老王体能康复 · IP 调研与爆款复盘 | 胡法洋作品集</title>
+<meta name="description" content="胡法洋操盘项目复盘：老王体能康复（2025.03–2025.08｜北京旭晖体育文化有限公司），含受众画像、内容配比、5 条代表作深度拆解及商业变现模式。">
+<style>
+  :root{
+    --bg:#f4f5f8;
+    --bg-elev:#ffffff;
+    --card:#ffffff;
+    --card-hover:#f9fafc;
+    --ink:#0f172a;
+    --body:#334155;
+    --sub:#64748b;
+    --muted:#94a3b8;
+    --line:rgba(15,23,42,.08);
+    --line-strong:rgba(15,23,42,.16);
+    --accent:#e04724;
+    --accent-soft:rgba(224,71,36,.1);
+    --cyan:#0284c7;
+    --cyan-soft:rgba(2,132,199,.1);
+    --green:#059669;
+    --amber:#d97706;
+    --shadow:0 16px 36px rgba(15,23,42,.08);
+    --nav-bg:rgba(244,245,248,.82);
+    --grid-dot:rgba(15,23,42,.05);
+    --radius:16px;
+    --radius-sm:10px;
+    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Display",system-ui,sans-serif;
+    --font-mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  }
+
+  [data-theme="dark"]{
+    --bg:#090b10;
+    --bg-elev:#10141d;
+    --card:#131824;
+    --card-hover:#182030;
+    --ink:#f3f5fa;
+    --body:#c4cbd9;
+    --sub:#848fa6;
+    --muted:#5a647a;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.15);
+    --accent:#ff5c35;
+    --accent-soft:rgba(255,92,53,.14);
+    --cyan:#38bdf8;
+    --cyan-soft:rgba(56,189,248,.12);
+    --green:#34d399;
+    --amber:#fbbf24;
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+    --nav-bg:rgba(9,11,16,.78);
+    --grid-dot:rgba(255,255,255,.045);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--body);
+    font-family:var(--font-sans);
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    background-image:radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size:26px 26px;
+    transition:background-color .25s ease,color .25s ease;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* 顶部阅读进度条 */
+  .progress-bar{
+    position:fixed;
+    top:0;left:0;
+    height:2.5px;
+    width:0;
+    background:linear-gradient(90deg,var(--accent),var(--cyan));
+    z-index:100;
+    transition:width .08s linear;
+  }
+
+  /* 顶部悬浮导航 */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:60;
+    background:var(--nav-bg);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 28px;
+    height:62px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:none;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.04em;
+    color:var(--ink);
+  }
+  .rec-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.45;transform:scale(.85)}
+  }
+  .brand-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--sub);
+    padding:2px 7px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+  }
+
+  .nav-pills{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    margin:0 auto;
+    padding:4px 0;
+  }
+  .nav-pills::-webkit-scrollbar{display:none}
+  .nav-pills a{
+    flex:none;
+    font-size:12.5px;
+    color:var(--sub);
+    padding:6px 11px;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:all .18s ease;
+    white-space:nowrap;
+  }
+  .nav-pills a span{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    opacity:.65;
+    margin-right:4px;
+  }
+  .nav-pills a:hover{color:var(--ink);background:var(--card)}
+  .nav-pills a.on{
+    color:var(--ink);
+    background:var(--accent-soft);
+    border-color:rgba(255,92,53,.35);
+  }
+  .nav-pills a.on span{color:var(--accent);opacity:1}
+
+  .theme-btn{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--card);
+    color:var(--ink);
+    font-size:12px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 主容器 */
+  .container{
+    max-width:1240px;
+    margin:0 auto;
+    padding:36px 28px 96px;
+  }
+
+  /* Hero Bento 面板 */
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+    gap:18px;
+    margin-bottom:56px;
+  }
+  .hero-main{
+    position:relative;
+    background:linear-gradient(145deg,var(--card) 0%,var(--bg-elev) 100%);
+    border:1px solid var(--line-strong);
+    border-radius:22px;
+    padding:38px 36px 34px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .hero-main::before{
+    content:"";
+    position:absolute;
+    top:-110px;right:-80px;
+    width:320px;height:320px;
+    background:radial-gradient(circle,rgba(255,92,53,.18) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border:1px solid rgba(255,92,53,.28);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .hero h1{
+    margin:20px 0 12px;
+    font-size:clamp(40px,5vw,60px);
+    line-height:1.05;
+    letter-spacing:-.03em;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .hero-role{
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 12px;
+  }
+  .hero-desc{
+    margin:0;
+    color:var(--sub);
+    font-size:14.5px;
+    max-width:560px;
+    line-height:1.8;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--accent);
+    color:#fff;
+    font-size:13.5px;
+    font-weight:600;
+    border:1px solid transparent;
+    transition:transform .18s ease,filter .18s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn-ghost{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px;
+    border-radius:999px;
+    background:transparent;
+    color:var(--ink);
+    font-size:13.5px;
+    font-weight:500;
+    border:1px solid var(--line-strong);
+    transition:all .18s ease;
+  }
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-soft)}
+
+  .hero-bento{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .kpi-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .kpi-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .kpi-card.highlight{
+    background:linear-gradient(155deg,rgba(255,92,53,.14),var(--card) 62%);
+    border-color:rgba(255,92,53,.28);
+  }
+  .kpi-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--sub);
+    letter-spacing:.06em;
+  }
+  .kpi-val{
+    font-size:34px;
+    font-weight:800;
+    line-height:1.1;
+    letter-spacing:-.03em;
+    color:var(--ink);
+    margin:14px 0 6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .kpi-card.highlight .kpi-val{color:var(--accent)}
+  .kpi-sub{font-size:12.5px;color:var(--sub);line-height:1.5}
+
+  /* 篇章分组横幅 */
+  .part-banner{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:64px 0 26px;
+  }
+  .part-badge{
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--cyan);
+    background:var(--cyan-soft);
+    border:1px solid rgba(56,189,248,.28);
+    padding:4px 11px;
+    border-radius:999px;
+    flex:none;
+  }
+  .part-title{
+    font-size:13px;
+    font-weight:600;
+    color:var(--sub);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    flex:none;
+  }
+  .part-line{
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg,var(--line-strong),transparent);
+  }
+
+  /* 章节卡片 */
+  .sec{
+    margin-bottom:44px;
+    scroll-margin-top:82px;
+  }
+  .sec-header{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:12px 24px;
+    margin-bottom:20px;
+  }
+  .sec-title-wrap{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+  }
+  .sec-num{
+    font-family:var(--font-mono);
+    font-size:14px;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:.06em;
+  }
+  .sec h2{
+    margin:0;
+    font-size:clamp(22px,2.4vw,28px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    color:var(--ink);
+    line-height:1.25;
+  }
+  .sec-desc{
+    margin:6px 0 0;
+    color:var(--sub);
+    font-size:14px;
+    max-width:680px;
+  }
+  .sec-count{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--muted);
+    padding:4px 10px;
+    border:1px solid var(--line);
+    border-radius:999px;
+  }
+
+  /* 通用网格 */
+  .grid{
+    display:grid;
+    gap:18px;
+  }
+  .cols-1{grid-template-columns:minmax(0,1fr)}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  /* 展示图卡片 */
+  .shot-card{
+    margin:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .24s ease,box-shadow .24s ease;
+  }
+  .shot-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--line-strong);
+    box-shadow:var(--shadow);
+  }
+  .shot-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.015);
+    font-size:12px;
+  }
+  .win-dots{
+    display:flex;
+    gap:6px;
+    align-items:center;
+  }
+  .win-dots i{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--line-strong);
+    display:block;
+  }
+  .shot-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--sub);
+  }
+  .shot-btn{
+    position:relative;
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    background:transparent;
+    cursor:zoom-in;
+    overflow:hidden;
+  }
+  .shot-btn img{
+    width:100%;
+    height:auto;
+    transition:transform .38s cubic-bezier(.2,.7,.2,1);
+  }
+  .shot-card:hover .shot-btn img{transform:scale(1.018)}
+  .zoom-pill{
+    position:absolute;
+    right:12px;bottom:12px;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(9,11,16,.76);
+    color:#fff;
+    font-size:11px;
+    backdrop-filter:blur(8px);
+    opacity:0;
+    transform:translateY(4px);
+    transition:all .2s ease;
+    pointer-events:none;
+  }
+  .shot-card:hover .zoom-pill{opacity:1;transform:translateY(0)}
+
+  .shot-cap{
+    padding:13px 16px 15px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .shot-cap strong{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.45;
+  }
+  .shot-cap span{
+    font-size:12px;
+    color:var(--sub);
+    line-height:1.5;
+  }
+
+  /* 平台角标 */
+  .plat-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .plat-badge::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .plat-badge.xhs::before{background:#ff2442}
+  .plat-badge.wx::before{background:#07c160}
+  .plat-badge.bili::before{background:#00a1d6}
+  .plat-badge.dy::before{background:#fe2c55}
+
+  /* 爆款竖屏画廊 */
+  .viral-card{
+    margin:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+  }
+  .viral-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,92,53,.45);
+    box-shadow:var(--shadow);
+  }
+  .viral-num{
+    position:absolute;
+    top:10px;left:10px;
+    z-index:2;
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:700;
+    color:#fff;
+    background:rgba(9,11,16,.78);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(6px);
+    padding:3px 8px;
+    border-radius:999px;
+  }
+  .viral-card .shot-cap{padding:11px 13px 13px}
+  .viral-card .shot-cap strong{font-size:13px}
+
+  /* 备注提示条 */
+  .callout{
+    margin-top:18px;
+    padding:14px 18px;
+    border-radius:12px;
+    background:var(--accent-soft);
+    border:1px solid rgba(255,92,53,.28);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .callout-main{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1;
+    min-width:240px;
+  }
+  .callout-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .report-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:7px 13px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--ink);
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .16s,border-color .16s,background .16s;
+  }
+  .report-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .report-btn.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .report-modal{
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    background:rgba(9,11,16,.76);
+    backdrop-filter:blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .report-modal.on{display:flex}
+  .report-dialog{
+    width:min(1200px,94vw);
+    height:min(88vh,920px);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 24px 80px rgba(0,0,0,.45);
+  }
+  .report-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .report-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .report-head-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .report-frame{
+    flex:1;
+    width:100%;
+    border:0;
+    background:#fff;
+  }
+  .callout-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:700;
+    color:#fff;
+    background:var(--accent);
+    padding:2px 8px;
+    border-radius:6px;
+    flex:none;
+  }
+
+  /* 05 爆款复盘看板 */
+  .case-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .case-tab{
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--card);
+    color:var(--sub);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .case-tab:hover{color:var(--ink);border-color:var(--accent)}
+  .case-tab.active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+  }
+
+  .case-stack{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .case-card{
+    background:var(--card);
+    border:1px solid var(--line-strong);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .case-card.hidden{display:none}
+  .case-top{
+    padding:22px 26px 18px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    background:linear-gradient(90deg,rgba(255,92,53,.09),transparent 55%);
+  }
+  .case-title-group{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .case-id{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:.1em;
+    padding:3px 9px;
+    border-radius:6px;
+    background:var(--accent-soft);
+  }
+  .case-top h3{
+    margin:0;
+    font-size:18px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .case-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 13px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--cyan);
+    background:var(--cyan-soft);
+    transition:all .18s ease;
+  }
+  .case-link:hover{border-color:var(--cyan);transform:translateY(-1px)}
+
+  .case-metrics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:14px 26px;
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.012);
+  }
+  .m-chip{
+    display:inline-flex;
+    align-items:baseline;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--bg-elev);
+    font-size:12.5px;
+    color:var(--sub);
+    font-variant-numeric:tabular-nums;
+  }
+  .m-chip b{color:var(--ink);font-weight:700;font-size:13.5px}
+  .m-chip.hot{border-color:rgba(255,92,53,.35);background:var(--accent-soft)}
+  .m-chip.hot b{color:var(--accent)}
+
+  .case-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    padding:22px 26px 26px;
+  }
+  .case-block{
+    background:var(--bg-elev);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:15px 17px;
+  }
+  .case-block.full{grid-column:1 / -1}
+  .case-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--cyan);
+    margin-bottom:6px;
+  }
+  .case-block p{
+    margin:0;
+    font-size:14px;
+    color:var(--body);
+    line-height:1.75;
+  }
+
+  /* 页脚 */
+  footer{
+    margin-top:76px;
+    padding:34px 32px;
+    border-radius:20px;
+    background:var(--card);
+    border:1px solid var(--line-strong);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+  }
+  .foot-left h3{
+    margin:0 0 6px;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .foot-left p{
+    margin:0;
+    font-size:13px;
+    color:var(--sub);
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .contact-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-elev);
+    font-size:13px;
+    color:var(--ink);
+  }
+  .contact-pill span{color:var(--sub);font-size:12px}
+  .contact-pill:hover{border-color:var(--accent)}
+
+  /* 灯箱 */
+  .lb{
+    position:fixed;
+    inset:0;
+    z-index:120;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:rgba(5,7,11,.92);
+    backdrop-filter:blur(12px);
+    padding:56px 5vw 64px;
+  }
+  .lb.on{display:flex}
+  .lb-top{
+    position:absolute;
+    top:0;left:0;right:0;
+    height:54px;
+    padding:0 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#d8deeb;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+  .lb img{
+    max-width:100%;
+    max-height:80vh;
+    object-fit:contain;
+    border-radius:8px;
+    background:#fff;
+    box-shadow:0 30px 90px rgba(0,0,0,.65);
+  }
+  .lb-cap{
+    position:absolute;
+    bottom:18px;left:6vw;right:6vw;
+    text-align:center;
+    color:#e2e8f0;
+    font-size:13.5px;
+  }
+  .lb-btn{
+    position:absolute;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.16);
+    color:#fff;
+    width:42px;height:42px;
+    border-radius:50%;
+    font-size:20px;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .lb-btn:hover{background:var(--accent);border-color:var(--accent)}
+  .lb-close{position:static;width:36px;height:36px;font-size:16px}
+  .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+
+  /* 滚动入场 */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .48s ease,transform .48s ease;
+  }
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr}
+    .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:720px){
+    .topbar-inner{padding:0 16px;gap:10px}
+    .brand-tag{display:none}
+    .container{padding:22px 16px 72px}
+    .hero-main{padding:26px 22px}
+    .hero-bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .kpi-card{padding:16px}
+    .kpi-val{font-size:26px}
+    .cols-2{grid-template-columns:1fr}
+    .cols-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .case-top,.case-metrics,.case-grid{padding-left:18px;padding-right:18px}
+    .case-grid{grid-template-columns:1fr}
+    .lb-prev{left:8px}
+    .lb-next{right:8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    .topbar,.progress-bar,.lb,.case-tabs,.theme-btn,.hero-actions{display:none!important}
+    body{background:#fff!important;color:#111!important}
+    .case-card.hidden{display:block!important}
+  }
+
+  /* 老王 IP 页补充卡片与进度条样式 */
+  .back-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--card);color:var(--ink);
+    font-size:12.5px;font-weight:600;flex:none;
+    transition:border-color .16s,transform .16s;
+  }
+  .back-pill:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .info-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 22px;
+  }
+  .info-card h3{margin:0 0 10px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .info-card p{margin:0;font-size:13.8px;color:var(--body);line-height:1.75}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tag-pill{
+    font-size:12px;padding:4px 10px;border-radius:8px;
+    background:var(--bg);border:1px solid var(--line);color:var(--body);
+  }
+  .tag-pill.accent{background:var(--accent-soft);border-color:rgba(224,71,36,.25);color:var(--accent);font-weight:600}
+  .stat-strip{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px;
+  }
+  .stat-box{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;
+  }
+  .stat-box .k{font-family:var(--font-mono);font-size:11px;color:var(--sub);letter-spacing:.04em}
+  .stat-box .v{font-size:22px;font-weight:800;color:var(--ink);margin:4px 0 2px}
+  .stat-box .s{font-size:12.5px;color:var(--sub)}
+  .bar-list{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+  .bar-item{display:flex;flex-direction:column;gap:5px}
+  .bar-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;gap:12px}
+  .bar-name{color:var(--ink);font-weight:600}
+  .bar-val{font-family:var(--font-mono);font-size:12px;color:var(--sub);white-space:nowrap}
+  .bar-track{height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff8559)}
+  .bar-fill.cyan{background:linear-gradient(90deg,var(--cyan),#38bdf8)}
+  .bar-fill.green{background:linear-gradient(90deg,var(--green),#34d399)}
+  @media(max-width:860px){
+    .info-grid{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-pill" href="index.html">← 主作品集</a>
+    <div class="brand">
+      <span class="rec-dot"></span>
+      <span>老王体能康复</span>
+      <span class="brand-badge">IP #02 · 2025.03–08</span>
+    </div>
+    <nav class="nav-pills" aria-label="页面导航">
+      <a href="#s1"><span>01</span>账号定位</a>
+      <a href="#s2"><span>02</span>受众画像</a>
+      <a href="#s3"><span>03</span>数据与合集</a>
+      <a href="#s4"><span>04</span>5 条爆款拆解</a>
+      <a href="#s5"><span>05</span>商业变现</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
+      <span id="themeIcon">☾</span><span id="themeLabel">暗黑</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="eyebrow">IP CASE STUDY · 北京旭晖体育文化有限公司 · 2025.03 – 2025.08</div>
+        <h1>老王体能康复</h1>
+        <p class="hero-role">IP 编导 · 独立负责选题、脚本、拍摄与剪辑</p>
+        <p class="hero-desc">
+          聚焦力量训练与体能康复痛点，采用「活人感口播 + 第三视角双人示范」把专业动作拆成可跟着练的步骤，打通短视频种草、商品带货与线下训练营引流。
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#s4">看 5 条代表作拆解 →</a>
+        <a class="btn-ghost" href="#s3">看合集与内容配比</a>
+        <a class="btn-ghost" href="index.html">返回主作品集</a>
+      </div>
+    </div>
+
+    <div class="hero-bento">
+      <div class="kpi-card highlight">
+        <div class="kpi-top"><span>GROWTH</span><span>5 个月</span></div>
+        <div class="kpi-val">8000+</div>
+        <div class="kpi-sub">在职 5 个月助力账号净涨粉 8000+</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>TOP VIDEO</span><span>ACCOUNT</span></div>
+        <div class="kpi-val">3.2w</div>
+        <div class="kpi-sub">账号单条最高点赞 · 2.3w 收藏 / 6920 分享</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>MY WORKS</span><span>5 条代表作</span></div>
+        <div class="kpi-val">5 万赞</div>
+        <div class="kpi-sub">本人 5 条代表作合计 · 2.5w+ 收藏 / 1.5w 分享</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>MONETIZATION</span><span>SHORT VIDEO</span></div>
+        <div class="kpi-val">84.2%</div>
+        <div class="kpi-sub">短视频带货占总销售额 · 10w–25w 估算 GMV</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 01 -->
+  <div class="part-banner">
+    <span class="part-badge">PART 01</span>
+    <span class="part-title">账号定位与受众结构</span>
+    <span class="part-line"></span>
+  </div>
+
+  <!-- 01 -->
+  <section class="sec reveal" id="s1">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title-wrap"><span class="sec-num">01</span><h2>账号定位与人设</h2></div>
+        <p class="sec-desc">实体门店 + 解决问题型垂类 IP，以专业背书和可对照的实拍示范建立信任。</p>
+      </div>
+      <span class="sec-count">实体门店 + 解决问题</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>人设与专业背书</h3>
+        <p>定位「十几年的健身爱好者和门店老板」，具备武警特邀军事体能教练、央视健康专栏嘉宾等强权威背书；内容采用<strong>活人感口播 + 第三视角双人示范</strong>，一人讲动作要领、一人做给观众看，降低专业体能知识的理解门槛。</p>
+        <div class="tag-row">
+          <span class="tag-pill accent">体能康复</span>
+          <span class="tag-pill">武警特邀军事体能教练</span>
+          <span class="tag-pill">央视健康专栏嘉宾</span>
+          <span class="tag-pill">1v1 线上计划 / 北京站训练营</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>账号主页简介与矩阵关联</h3>
+        <p>主页聚焦「1月9-10日北京站体能训练营」「线上课程在橱窗置顶（1对1计划每月名额有限）」「体能康复营养都很精通，从业十几年」。同时关联生活号与自有消费品牌形成矩阵闭环。</p>
+        <div class="tag-row">
+          <span class="tag-pill">生活号：@隔壁老王</span>
+          <span class="tag-pill">自有品牌：@维即轻食旗舰店</span>
+          <span class="tag-pill">自有品牌：@BE果蔬粉</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec reveal" id="s2">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title-wrap"><span class="sec-num">02</span><h2>受众画像</h2></div>
+        <p class="sec-desc">以 18–40 岁一二线及新一线男性健身人群为核心，新锐白领占比超 47%，客单接受度集中于 50–200 元。</p>
+      </div>
+      <span class="sec-count">2 张原图</span>
+    </div>
+    <div class="grid cols-2">
+      <figure class="shot-card">
+        <div class="shot-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="shot-tag">AUDIENCE · 01</span></div>
+        <button class="shot-btn" type="button" data-full="assets/laowang-02.png" data-cap="老王体能康复 · 性别、年龄与八大消费人群占比">
+          <img src="assets/laowang-02.png" alt="老王体能康复性别分布（男85.1%女14.9%）、年龄分布（24-30岁40.3%）与八大消费人群占比（新锐白领47.1%）" loading="lazy">
+          <span class="zoom-pill">点击放大</span>
+        </button>
+        <figcaption class="shot-cap">
+          <strong>粉丝性别、年龄与八大人群占比</strong>
+          <span>男性 85.1% · 24–30 岁 40.3% · 新锐白领 47.1%</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="shot-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="shot-tag">CONSUMPTION · 02</span></div>
+        <button class="shot-btn" type="button" data-full="assets/laowang-01.png" data-cap="老王体能康复 · 所在城市、客单价与类目偏好分布">
+          <img src="assets/laowang-01.png" alt="老王体能康复粉丝所在城市（新一线26%一线20%二线20%）、客单价分布及类目偏好截图" loading="lazy">
+          <span class="zoom-pill">点击放大</span>
+        </button>
+        <figcaption class="shot-cap">
+          <strong>城市分布、客单价与类目偏好</strong>
+          <span>新一线 26% 居首 · 客单价集中 50–200 元 · 偏好运动服饰与营养品</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PART 02 -->
+  <div class="part-banner">
+    <span class="part-badge">PART 02</span>
+    <span class="part-title">账号数据、合集流量与内容配比</span>
+    <span class="part-line"></span>
+  </div>
+
+  <!-- 03 -->
+  <section class="sec reveal" id="s3">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title-wrap"><span class="sec-num">03</span><h2>账号数据与内容结构</h2></div>
+        <p class="sec-desc">高频日更沉淀 1322 条作品，八成以上内容围绕动作纠错与训练痛点种草，直接撬动高收藏与商品转化。</p>
+      </div>
+      <span class="sec-count">1322 条累计内容</span>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-box"><div class="k">TOTAL VIDEOS</div><div class="v">1,322</div><div class="s">2019.07 起更 · 月均 23 条</div></div>
+      <div class="stat-box"><div class="k">AVG DURATION</div><div class="v">70 秒</div><div class="s">兼顾快节奏纠错与完整示范</div></div>
+      <div class="stat-box"><div class="k">AVG INTERACTION</div><div class="v">1,534 赞</div><div class="s">均藏 720 · 均转 326 · 均评 35</div></div>
+      <div class="stat-box"><div class="k">PEAK VIDEO</div><div class="v">3.2w 赞</div><div class="s">收藏 2.3w · 分享 6,920 · 评 300</div></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>视频合集播放占比</h3>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">运动表现合集（59 集）</span><span class="bar-val">1422.4w · 32.1%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">自用精选好物（18 集）</span><span class="bar-val">925.7w · 20.9%</span></div><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">运动康复（22 集）</span><span class="bar-val">556.1w · 12.6%</span></div><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">运动营养与减肥（18 集）</span><span class="bar-val">546.2w · 12.3%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">运动常识科普（11 集）</span><span class="bar-val">436.3w · 9.9%</span></div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">日常扯皮（8 集）</span><span class="bar-val">402.9w · 9.1%</span></div><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></div>
+          <div class="bar-item"><div class="bar-meta"><span class="bar-name">新手体能跟练（13 集）</span><span class="bar-val">107.6w · 2.4%</span></div><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>三类内容配比（样本 104 条）</h3>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-meta"><span class="bar-name">② 需求种草（86 条）</span><span class="bar-val">82.7%</span></div>
+            <div class="bar-track"><div class="bar-fill cyan" style="width:82.7%"></div></div>
+            <p style="font-size:12.5px;color:var(--sub);margin-top:3px">解决练什么、怎么练的问题，以力量动作避坑、深蹲、练背和旋转训练为主，天然适配收藏回看。</p>
+          </div>
+          <div class="bar-item" style="margin-top:6px">
+            <div class="bar-meta"><span class="bar-name">① 触达认可（12 条）</span><span class="bar-val">11.5%</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:11.5%"></div></div>
+            <p style="font-size:12.5px;color:var(--sub);margin-top:3px">通过人物回忆、运动挑战和成绩话题建立信任感与评论互动。</p>
+          </div>
+          <div class="bar-item" style="margin-top:6px">
+            <div class="bar-meta"><span class="bar-name">③ 成交理由（6 条）</span><span class="bar-val">5.8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.8%"></div></div>
+            <p style="font-size:12.5px;color:var(--sub);margin-top:3px">直给北京站体能训练营介绍、下单赠品及商品清货转化内容。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 03 -->
+  <div class="part-banner">
+    <span class="part-badge">PART 03</span>
+    <span class="part-title">代表作品逐条复盘</span>
+    <span class="part-line"></span>
+  </div>
+
+  <!-- 04 -->
+  <section class="sec reveal" id="s4">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title-wrap"><span class="sec-num">04</span><h2>优质视频 5 条深度拆解</h2></div>
+        <p class="sec-desc">在职期间独立负责选题、脚本、拍摄与剪辑，5 条代表作合计获赞近 5 万、收藏超 2.5 万、分享近 1.5 万。</p>
+      </div>
+      <span class="sec-count">5 份深度复盘</span>
+    </div>
+
+    <div class="case-tabs" role="tablist" aria-label="筛选复盘案例">
+      <button class="case-tab active" type="button" data-case="all">全部展开 (5)</button>
+      <button class="case-tab" type="button" data-case="c1">01 · 力量训练避坑 (1.77w赞)</button>
+      <button class="case-tab" type="button" data-case="c2">02 · 蹲腿反话卖课 (1.07w赞)</button>
+      <button class="case-tab" type="button" data-case="c3">03 · 转化期训练 (6056赞)</button>
+      <button class="case-tab" type="button" data-case="c4">04 · 练背准备 (7769赞)</button>
+      <button class="case-tab" type="button" data-case="c5">05 · 多练旋转 (7089赞)</button>
+    </div>
+
+    <div class="case-stack">
+      <article class="case-card" data-case-id="c1">
+        <div class="case-top">
+          <div class="case-title-group">
+            <span class="case-id">CASE 01 · 02:52</span>
+            <h3>最不推荐的四个力量训练动作，看你是不是每天都在踩坑</h3>
+          </div>
+          <a class="case-link" href="https://www.douyin.com/video/7493122941425569063" target="_blank" rel="noopener">观看原片 ↗</a>
+        </div>
+        <div class="case-metrics">
+          <span class="m-chip hot">点赞 <b>1.77w</b></span>
+          <span class="m-chip hot">分享 <b>9321</b></span>
+          <span class="m-chip hot">收藏 <b>6164</b></span>
+          <span class="m-chip">评论 <b>312</b></span>
+          <span class="m-chip">类型 <b>需求种草</b></span>
+        </div>
+        <div class="case-grid">
+          <div class="case-block"><div class="case-label">01 / 选题切口</div><p>点名「最不推荐的四个动作」，让平时练卧推、侧平举、划船和臀腿的人对照自己的练法自查。</p></div>
+          <div class="case-block"><div class="case-label">02 / 呈现形式</div><p>健身房双人示范，一人讲要领、一人做示范；全身看姿势，近景看肩腰髋细节，黄字标重点、白字跟口播。</p></div>
+          <div class="case-block"><div class="case-label">03 / 流量技巧</div><p>「最不推荐」先亮鲜明判断，「四个」给出明确预期；每讲一个动作马上演示替代做法，提升回看率与转发率。</p></div>
+          <div class="case-block"><div class="case-label">04 / 文案框架</div><p>抛出四个踩坑动作 → 依次用哑铃上斜、肩配合侧平举、借力划船与分腿硬拉替换传统练法 → 片尾补新手扶墙分腿硬拉版本。</p></div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case-id="c2">
+        <div class="case-top">
+          <div class="case-title-group">
+            <span class="case-id">CASE 02 · 00:31</span>
+            <h3>兄得姐妹们，你们这么会，我还怎么卖课！</h3>
+          </div>
+          <a class="case-link" href="https://www.douyin.com/video/7510182620418264361" target="_blank" rel="noopener">观看原片 ↗</a>
+        </div>
+        <div class="case-metrics">
+          <span class="m-chip hot">点赞 <b>1.07w</b></span>
+          <span class="m-chip hot">收藏 <b>6843</b></span>
+          <span class="m-chip">分享 <b>1636</b></span>
+          <span class="m-chip">评论 <b>68</b></span>
+          <span class="m-chip">类型 <b>需求种草</b></span>
+        </div>
+        <div class="case-grid">
+          <div class="case-block"><div class="case-label">01 / 选题切口</div><p>针对练深蹲时髋部活动受限与发力代偿问题，用「我就烦你这种人」的反话调侃切入。</p></div>
+          <div class="case-block"><div class="case-label">02 / 呈现形式</div><p>健身房竖屏紧凑实拍，从杠铃深蹲切到扶架、台阶与交叉手前蹲，配「划重点」「还没完」大字分段。</p></div>
+          <div class="case-block"><div class="case-label">03 / 流量技巧</div><p>刚被开头反话钩住，画面立即给出替代练法；用「这还没完」每几秒切一段新示范，31 秒高密度完播。</p></div>
+          <div class="case-block"><div class="case-label">04 / 文案框架</div><p>扛杠铃反话点名 → 扶架练髋 → 台阶弓步蹲找臀发力 → 腰肩不适改交叉手前蹲 → 「我还咋卖康复课呀」呼应开头。</p></div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case-id="c3">
+        <div class="case-top">
+          <div class="case-title-group">
+            <span class="case-id">CASE 03 · 03:10</span>
+            <h3>分享我日常转化期训练的思路：更健康、更有爆发力、更全能</h3>
+          </div>
+          <a class="case-link" href="https://www.douyin.com/video/7492744758306016566" target="_blank" rel="noopener">观看原片 ↗</a>
+        </div>
+        <div class="case-metrics">
+          <span class="m-chip hot">点赞 <b>6056</b></span>
+          <span class="m-chip">收藏 <b>2113</b></span>
+          <span class="m-chip">分享 <b>1315</b></span>
+          <span class="m-chip">评论 <b>154</b></span>
+          <span class="m-chip">类型 <b>需求种草</b></span>
+        </div>
+        <div class="case-grid">
+          <div class="case-block"><div class="case-label">01 / 选题切口</div><p>解决健身人群如何把力量转化到实际运动表现，从自身受伤后调整练法的真实经历切入。</p></div>
+          <div class="case-block"><div class="case-label">02 / 呈现形式</div><p>田径场跑跳实拍开场，旁白串联跑跳、健身房力量与练后放松，配分节字卡标明各段重点。</p></div>
+          <div class="case-block"><div class="case-label">03 / 流量技巧</div><p>开场预告「三个维度」锁定高意向深度观众，每讲一类训练切对应实拍，清晰交代各自应用场景。</p></div>
+          <div class="case-block"><div class="case-label">04 / 文案框架</div><p>预告三维度 + 受伤换练法缘由 → 跑步与基础弹性 → 进阶跳跃与力量辅助 → 练后放松并提醒勿盲目冲极限。</p></div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case-id="c4">
+        <div class="case-top">
+          <div class="case-title-group">
+            <span class="case-id">CASE 04 · 00:27</span>
+            <h3>练背的兄弟姐妹们，你们可太会了</h3>
+          </div>
+          <a class="case-link" href="https://www.douyin.com/video/7509435933780135222" target="_blank" rel="noopener">观看原片 ↗</a>
+        </div>
+        <div class="case-metrics">
+          <span class="m-chip hot">点赞 <b>7769</b></span>
+          <span class="m-chip hot">收藏 <b>5126</b></span>
+          <span class="m-chip">分享 <b>1168</b></span>
+          <span class="m-chip">评论 <b>64</b></span>
+          <span class="m-chip">类型 <b>需求种草</b></span>
+        </div>
+        <div class="case-grid">
+          <div class="case-block"><div class="case-label">01 / 选题切口</div><p>切中练背人群痛点：练前如何做胸椎肩袖准备，以及正握引体不适时的替代握法。</p></div>
+          <div class="case-block"><div class="case-label">02 / 呈现形式</div><p>边做引体边喊话开场，弹力带、小哑铃、单杠依次出场，胸椎活动与反手握等要点大字强化。</p></div>
+          <div class="case-block"><div class="case-label">03 / 流量技巧</div><p>每换一件器材就给一个即用动作，靠「这还没完」串联 3 个示范，观众在健身房直接照做。</p></div>
+          <div class="case-block"><div class="case-label">04 / 文案框架</div><p>边做引体边调侃叫住 → 弹力带活动胸椎 → 小哑铃俯身 YTWL → 正握改反握示范 → 反话收尾呼应。</p></div>
+        </div>
+      </article>
+
+      <article class="case-card" data-case-id="c5">
+        <div class="case-top">
+          <div class="case-title-group">
+            <span class="case-id">CASE 05 · 01:00</span>
+            <h3>多练旋转，远离损伤提升身体机能，对你好处颇多</h3>
+          </div>
+          <a class="case-link" href="https://www.douyin.com/video/7514274647124266251" target="_blank" rel="noopener">观看原片 ↗</a>
+        </div>
+        <div class="case-metrics">
+          <span class="m-chip hot">点赞 <b>7089</b></span>
+          <span class="m-chip hot">收藏 <b>6218</b></span>
+          <span class="m-chip">分享 <b>1505</b></span>
+          <span class="m-chip">评论 <b>37</b></span>
+          <span class="m-chip">类型 <b>需求种草</b></span>
+        </div>
+        <div class="case-grid">
+          <div class="case-block"><div class="case-label">01 / 选题切口</div><p>补充大众训练盲区——旋转能力与运动防伤的关系，给出可落地的绳索与哑铃旋转练法。</p></div>
+          <div class="case-block"><div class="case-label">02 / 呈现形式</div><p>全身动作示范配口播，大字标动作名、小字标外旋与胸廓细节；结尾切近景落到跑步和网球场景。</p></div>
+          <div class="case-block"><div class="case-label">03 / 流量技巧</div><p>开头直接给核心主张，随后密集给 6 组推拉转髋示范，每个动作靠大字定位，静音也能对照练。</p></div>
+          <div class="case-block"><div class="case-label">04 / 文案框架</div><p>提出旋转重要性与防伤价值 → 单侧拉、绳索上拉与交叉转髋示范 → 轻哑铃摆臂控制胸廓 → 带回跑步与网球应用。</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec reveal" id="s5">
+    <div class="sec-header">
+      <div>
+        <div class="sec-title-wrap"><span class="sec-num">05</span><h2>商业变现模式</h2></div>
+        <p class="sec-desc">以高收藏干货视频建立信任，通过短视频带货、直播补充与线下训练营完成商业变现。</p>
+      </div>
+      <span class="sec-count">多端闭环变现</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>变现结构与商品矩阵</h3>
+        <p>核心靠<strong>短视频带货（占商品销售额 84.2%）</strong>，配合直播间带货与主页 1v1 线上体能课程，同时在视频与主页稳定承接北京站线下体能训练营招生。</p>
+        <div class="tag-row">
+          <span class="tag-pill accent">短视频带货 84.2%</span>
+          <span class="tag-pill">五指训练鞋 / 肌酸软糖</span>
+          <span class="tag-pill">线上 1v1 计划</span>
+          <span class="tag-pill">北京站线下训练营</span>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>在职期第三方估算带货表现（2025.03–08）</h3>
+        <p>据第三方电商数据统计，2025 年 3–8 月账号估算商品销售额 <strong>10 万–25 万元</strong>（其中直播 1 万–2.5 万元），累计销量 <strong>1,000–2,500 件</strong>，共推广 97 款商品、合作 50 家店铺。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-left">
+      <h3>胡法洋 · 老王体能康复项目复盘</h3>
+      <p>短视频编导 · IP 内容运营 · AI 提效工作流实践</p>
+    </div>
+    <div class="contact-row">
+      <a class="contact-pill" href="index.html"><span>主作品集</span>返回查看 ↗</a>
+      <a class="contact-pill" href="https://github.com/yyds213236" target="_blank" rel="noopener"><span>GitHub</span>yyds213236 ↗</a>
+      <span class="contact-pill"><span>意向城市</span>北京</span>
+      <span class="contact-pill"><span>微信</span>15551462192</span>
+      <a class="contact-pill" href="mailto:2132367379@qq.com"><span>邮箱</span>2132367379@qq.com</a>
+    </div>
+  </footer>
+</main>
+
+<!-- 全屏灯箱 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览">
+  <div class="lb-top">
+    <span id="lbCounter">01 / 02</span>
+    <button class="lb-btn lb-close" type="button" aria-label="关闭">✕</button>
+  </div>
+  <button class="lb-btn lb-prev" type="button" aria-label="上一张">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" type="button" aria-label="下一张">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var themeIcon = document.getElementById('themeIcon');
+  var themeLabel = document.getElementById('themeLabel');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeIcon.textContent = t === 'dark' ? '☀' : '☾';
+    themeLabel.textContent = t === 'dark' ? '浅色' : '暗黑';
+  }
+  themeBtn.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  var bar = document.getElementById('progressBar');
+  function updateProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.case-tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.case-card'));
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-case');
+      tabs.forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      cards.forEach(function (c) {
+        c.classList.toggle('hidden', target !== 'all' && c.getAttribute('data-case-id') !== target);
+      });
+    });
+  });
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCounter = document.getElementById('lbCounter');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-full]'));
+  var idx = 0;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function show(n) {
+    idx = (n + btns.length) % btns.length;
+    lbImg.src = btns[idx].getAttribute('data-full');
+    var innerImg = btns[idx].querySelector('img');
+    lbImg.alt = innerImg ? innerImg.alt : '';
+    lbCap.textContent = btns[idx].getAttribute('data-cap') || '';
+    lbCounter.textContent = pad(idx + 1) + ' / ' + pad(btns.length);
+  }
+  function open(n) { show(n); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('on'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+  btns.forEach(function (b, n) { b.addEventListener('click', function () { open(n); }); });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-pills a'));
+  var secs = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var n = secs.indexOf(en.target);
+          navLinks.forEach(function (l) { l.classList.remove('on'); });
+          if (n > -1) navLinks[n].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-18% 0px -65% 0px' });
+    secs.forEach(function (s) { if (s) navIO.observe(s); });
+    var revIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); revIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.06 });
+    Array.prototype.slice.call(document.querySelectorAll('.reveal')).forEach(function (el) { revIO.observe(el); });
+  } else {
+    Array.prototype.slice.call(document.querySelectorAll('.reveal')).forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
