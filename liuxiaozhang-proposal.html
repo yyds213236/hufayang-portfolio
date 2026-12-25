@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>「刘校长 AI 实训」账号调研、竞品拆解与 AI 提效验证方案 | 胡法洋</title>
+<meta name="description" content="汇报人胡法洋，致杭州未来元启人工智能科技有限公司：7个自家账号254条样本诊断、5大竞品329条拆解、5条AI实测样片在线播放及16分28秒本地AI工作流实录。">
+<style>
+  :root{
+    --bg:#f4f5f8;
+    --bg-elev:#ffffff;
+    --card:#ffffff;
+    --card-hover:#f9fafc;
+    --ink:#0f172a;
+    --body:#334155;
+    --sub:#64748b;
+    --muted:#94a3b8;
+    --line:rgba(15,23,42,.08);
+    --line-strong:rgba(15,23,42,.16);
+    --accent:#e04724;
+    --accent-soft:rgba(224,71,36,.10);
+    --cyan:#0284c7;
+    --cyan-soft:rgba(2,132,199,.10);
+    --green:#059669;
+    --green-soft:rgba(5,150,105,.10);
+    --amber:#d97706;
+    --amber-soft:rgba(217,119,6,.11);
+    --shadow:0 16px 36px rgba(15,23,42,.08);
+    --shadow-sm:0 6px 18px rgba(15,23,42,.05);
+    --nav-bg:rgba(244,245,248,.84);
+    --grid-dot:rgba(15,23,42,.05);
+    --radius:18px;
+    --radius-sm:12px;
+    --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Display",system-ui,sans-serif;
+    --font-mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  }
+
+  [data-theme="dark"]{
+    --bg:#090b10;
+    --bg-elev:#10141d;
+    --card:#131824;
+    --card-hover:#182030;
+    --ink:#f3f5fa;
+    --body:#c4cbd9;
+    --sub:#848fa6;
+    --muted:#5a647a;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --accent:#ff5c35;
+    --accent-soft:rgba(255,92,53,.14);
+    --cyan:#38bdf8;
+    --cyan-soft:rgba(56,189,248,.14);
+    --green:#34d399;
+    --green-soft:rgba(52,211,153,.14);
+    --amber:#fbbf24;
+    --amber-soft:rgba(251,191,36,.14);
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+    --shadow-sm:0 8px 24px rgba(0,0,0,.32);
+    --nav-bg:rgba(9,11,16,.80);
+    --grid-dot:rgba(255,255,255,.045);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--body);
+    font-family:var(--font-sans);
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    background-image:radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size:26px 26px;
+    transition:background-color .25s ease,color .25s ease;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* 顶部阅读进度条 */
+  .progress-bar{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--accent),var(--cyan));
+    z-index:120;transition:width .08s linear;
+  }
+
+  /* 吸顶导航 */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:var(--nav-bg);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-dot{
+    width:10px;height:10px;border-radius:999px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--cyan));
+    box-shadow:0 0 0 4px var(--accent-soft);
+  }
+  .brand-title{font-weight:700;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .nav-links a{
+    padding:6px 11px;border-radius:999px;font-size:13px;color:var(--sub);font-weight:500;
+    transition:background-color .18s,color .18s;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--line)}
+  .nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+    font-size:12.5px;font-weight:600;transition:transform .15s,border-color .2s;
+  }
+  .theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+  /* 主容器 */
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Hero 区 */
+  .hero{padding:44px 0 32px}
+  .eyebrow-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+    font-size:12px;font-weight:600;letter-spacing:.02em;border:1px solid transparent;
+  }
+  .pill-accent{background:var(--accent-soft);color:var(--accent);border-color:rgba(224,71,36,.22)}
+  .pill-cyan{background:var(--cyan-soft);color:var(--cyan);border-color:rgba(2,132,199,.22)}
+  .pill-green{background:var(--green-soft);color:var(--green);border-color:rgba(5,150,105,.22)}
+  .pill-neutral{background:var(--card);color:var(--sub);border-color:var(--line-strong)}
+
+  .hero h1{
+    margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.18;
+    letter-spacing:-.025em;color:var(--ink);font-weight:800;
+  }
+  .hero h1 .hl{
+    background:linear-gradient(120deg,var(--accent),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{margin:0 0 26px;font-size:15.5px;color:var(--sub);max-width:860px}
+  .hero-sub strong{color:var(--ink)}
+
+  /* KPI 四宫格 */
+  .kpi-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;
+  }
+  .kpi-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+    transition:transform .2s,border-color .2s;
+  }
+  .kpi-card:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+  .kpi-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--bar-color,var(--accent));opacity:.85;
+  }
+  .kpi-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-family:var(--font-mono);color:var(--muted);margin-bottom:8px;letter-spacing:.04em}
+  .kpi-val{font-size:clamp(24px,2.8vw,32px);font-weight:800;color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+  .kpi-sub{margin-top:6px;font-size:12.5px;color:var(--sub)}
+
+  /* 核心立场卡片 */
+  .stance-card{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch;
+  }
+  .stance-block{display:flex;flex-direction:column;gap:8px}
+  .stance-label{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+  .stance-label.cyan{color:var(--cyan)}
+  .stance-block h2{margin:0;font-size:18px;color:var(--ink);line-height:1.38}
+  .stance-block p{margin:0;font-size:14px;color:var(--body);line-height:1.72}
+  .stance-divider{
+    border-left:1px dashed var(--line-strong);padding-left:20px;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+  }
+  .stance-note{
+    padding:10px 13px;border-radius:var(--radius-sm);
+    background:var(--amber-soft);color:var(--ink);font-size:13px;line-height:1.6;
+    border-left:3px solid var(--amber);
+  }
+
+  /* 通用章节 */
+  section{padding:38px 0;border-top:1px solid var(--line)}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .sec-num{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:4px;display:block}
+  .sec-head h2{margin:0;font-size:clamp(21px,2.4vw,27px);color:var(--ink);font-weight:800;letter-spacing:-.015em}
+  .sec-desc{margin:4px 0 0;font-size:14px;color:var(--sub);max-width:720px}
+
+  .btn-link{
+    display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+    font-size:13px;font-weight:600;background:var(--ink);color:var(--bg-elev);
+    border:1px solid var(--ink);transition:transform .16s,opacity .16s;white-space:nowrap;
+  }
+  .btn-link:hover{transform:translateY(-1px);opacity:.9}
+  .btn-link.ghost{background:var(--card);color:var(--ink);border-color:var(--line-strong)}
+  .btn-link.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 卡片与栅格 */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow-sm);
+  }
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .grid-diag{display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:16px;margin-bottom:18px;align-items:stretch}
+
+  /* 佐证截图卡 */
+  .proof-shot{
+    display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--radius);
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  }
+  .proof-btn{
+    position:relative;border:0;padding:0;background:transparent;border-radius:10px;
+    overflow:hidden;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);
+  }
+  .proof-btn img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .28s ease}
+  .proof-btn:hover img{transform:scale(1.03)}
+  .proof-zoom{
+    position:absolute;right:8px;bottom:8px;padding:4px 9px;border-radius:999px;
+    font-size:11.5px;font-weight:600;background:rgba(15,23,42,.74);color:#fff;backdrop-filter:blur(6px);
+  }
+  .proof-cap{font-size:12.5px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .proof-cap strong{color:var(--ink)}
+
+  /* 横向条形图 */
+  .chart-title{margin:0 0 14px;font-size:14.5px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .chart-title span{font-size:11.5px;font-weight:500;color:var(--muted);font-family:var(--font-mono)}
+  .bar-list{display:flex;flex-direction:column;gap:10px}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 56px;align-items:center;gap:10px;font-size:13px}
+  .bar-row .lbl{color:var(--body);font-weight:500;white-space:nowrap}
+  .bar-track{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#fb923c);transition:width .6s ease}
+  .bar-fill.cyan{background:linear-gradient(90deg,var(--cyan),#38bdf8)}
+  .bar-fill.green{background:linear-gradient(90deg,var(--green),#34d399)}
+  .bar-fill.muted{background:var(--muted)}
+  .bar-num{text-align:right;font-family:var(--font-mono);font-size:12.5px;color:var(--ink);font-weight:600}
+
+  /* 3 条诊断结论 */
+  .insight-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+  }
+  .insight-tag{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent)}
+  .insight-tag.cyan{color:var(--cyan)}
+  .insight-tag.green{color:var(--green)}
+  .insight-card h3{margin:0;font-size:15.5px;color:var(--ink);line-height:1.4}
+  .insight-card p{margin:0;font-size:13.5px;color:var(--body);line-height:1.68}
+  .chip-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chip{
+    display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+    font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);font-weight:600;
+  }
+
+  /* Tab 切换 */
+  .tablist{
+    display:inline-flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:999px;
+    background:var(--bg-elev);border:1px solid var(--line-strong);margin-bottom:14px;
+  }
+  .tab-btn{
+    border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:600;
+    padding:6px 14px;border-radius:999px;transition:background-color .18s,color .18s;
+  }
+  .tab-btn:hover{color:var(--ink)}
+  .tab-btn[aria-selected="true"]{background:var(--ink);color:var(--bg-elev)}
+  .tab-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* 响应式数据表 */
+  .table-wrap{
+    overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);box-shadow:var(--shadow-sm);
+    -webkit-overflow-scrolling:touch;
+  }
+  .table-wrap:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  table{width:100%;border-collapse:collapse;min-width:760px;font-size:13.5px}
+  thead th{
+    text-align:left;padding:12px 14px;font-size:12px;font-weight:700;color:var(--sub);
+    background:var(--bg);border-bottom:1px solid var(--line-strong);white-space:nowrap;
+  }
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--card-hover)}
+  tbody tr.hidden-row{display:none}
+  .td-name{font-weight:700;color:var(--ink);min-width:190px}
+  .role-badge{
+    display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;
+  }
+  .role-main{background:var(--accent-soft);color:var(--accent)}
+  .role-sub{background:var(--cyan-soft);color:var(--cyan)}
+  .num{font-family:var(--font-mono);font-weight:600;color:var(--ink);white-space:nowrap}
+
+  /* 竞品卡片 */
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-bottom:20px}
+  .comp-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+  }
+  .comp-card.star{border-color:rgba(224,71,36,.36);background:linear-gradient(180deg,var(--accent-soft),transparent 42%),var(--card)}
+  .comp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .comp-name{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.35}
+  .comp-stats{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--sub);font-family:var(--font-mono)}
+  .comp-stats strong{color:var(--ink)}
+  .comp-median{margin-top:2px}
+  .comp-median-lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-bottom:4px}
+  .comp-cut{font-size:12.8px;color:var(--body);line-height:1.6;margin:0;padding-top:8px;border-top:1px dashed var(--line-strong)}
+
+  /* 竞品 TOP 爆款列表 */
+  .top-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .top-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:13px 15px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .top-rank{
+    width:26px;height:26px;border-radius:8px;flex-shrink:0;
+    background:var(--bg);color:var(--ink);font-family:var(--font-mono);
+    font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line-strong);
+  }
+  .top-item:nth-child(-n+3) .top-rank{background:var(--accent-soft);color:var(--accent);border-color:rgba(224,71,36,.28)}
+  .top-body{min-width:0;flex:1}
+  .top-title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;margin:0 0 4px}
+  .top-meta{font-size:12px;color:var(--sub);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .top-meta .like{font-family:var(--font-mono);font-weight:700;color:var(--accent)}
+
+  /* 样片区 */
+  .notice-bar{
+    display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-radius:var(--radius-sm);
+    background:var(--cyan-soft);border:1px solid rgba(2,132,199,.22);color:var(--ink);
+    font-size:13.5px;line-height:1.65;margin-bottom:18px;
+  }
+  .video-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .video-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .video-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .video-card.hidden-card{display:none}
+  .poster-btn{
+    position:relative;border:0;padding:0;background:#0f172a;width:100%;aspect-ratio:9/16;overflow:hidden;display:block;
+  }
+  .poster-btn img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,opacity .25s}
+  .video-card:hover .poster-btn img{transform:scale(1.04);opacity:.92}
+  .play-overlay{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55) 100%);
+  }
+  .play-circle{
+    width:52px;height:52px;border-radius:999px;
+    background:rgba(255,255,255,.94);color:#0f172a;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .2s;padding-left:3px;
+  }
+  .video-card:hover .play-circle{transform:scale(1.08);background:var(--accent);color:#fff}
+  .v-badge{
+    position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;
+    font-size:11px;font-weight:700;background:rgba(15,23,42,.78);color:#fff;backdrop-filter:blur(6px);
+  }
+  .v-badge.walk{background:rgba(224,71,36,.9)}
+  .v-dur{
+    position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;
+    font-family:var(--font-mono);font-size:11px;font-weight:700;background:rgba(15,23,42,.82);color:#fff;
+  }
+  .v-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .v-aud{font-size:11.5px;font-weight:700;color:var(--cyan)}
+  .v-aud.parent{color:var(--accent)}
+  .v-title{margin:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+  .v-desc{margin:0;font-size:12.3px;color:var(--sub);line-height:1.55;flex:1}
+  .v-cta{
+    margin-top:4px;font-size:12px;font-weight:700;color:var(--accent);
+    background:transparent;border:0;padding:0;text-align:left;
+  }
+
+  /* AI 工作流 */
+  .flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .flow-step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;position:relative;box-shadow:var(--shadow-sm);
+  }
+  .flow-step-num{
+    display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;
+    font-family:var(--font-mono);font-size:13px;font-weight:800;
+    background:var(--accent-soft);color:var(--accent);margin-bottom:10px;
+  }
+  .flow-step:nth-child(even) .flow-step-num{background:var(--cyan-soft);color:var(--cyan)}
+  .flow-step h3{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+  .flow-step p{margin:0;font-size:13px;color:var(--sub);line-height:1.6}
+
+  .workflow-showcase{
+    display:grid;grid-template-columns:1.35fr .9fr;gap:18px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow-sm);
+  }
+  .wf-img-btn{
+    position:relative;border:1px solid var(--line);padding:0;background:var(--bg);
+    border-radius:12px;overflow:hidden;display:block;width:100%;
+  }
+  .wf-img-btn img{width:100%;height:auto;transition:transform .28s ease}
+  .wf-img-btn:hover img{transform:scale(1.015)}
+  .wf-copy h3{margin:0 0 10px;font-size:18px;color:var(--ink)}
+  .wf-copy ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.8px;color:var(--body)}
+  .wf-copy strong{color:var(--ink)}
+  .wf-stat-box{
+    margin-top:16px;padding:12px 14px;border-radius:var(--radius-sm);
+    background:var(--green-soft);border-left:3px solid var(--green);
+    font-size:13px;color:var(--ink);font-weight:600;
+  }
+
+  /* 30 天计划 */
+  .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .plan-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+  }
+  .plan-phase{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent)}
+  .plan-card:nth-child(2) .plan-phase{color:var(--cyan)}
+  .plan-card:nth-child(3) .plan-phase{color:var(--green)}
+  .plan-card h3{margin:0;font-size:16.5px;color:var(--ink)}
+  .plan-card p{margin:0;font-size:13.6px;color:var(--body);line-height:1.68}
+
+  /* 底部联系 */
+  footer{padding:40px 0 56px;border-top:1px solid var(--line)}
+  .footer-card{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:26px 28px;box-shadow:var(--shadow-sm);
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .footer-info h3{margin:0 0 6px;font-size:19px;color:var(--ink)}
+  .footer-info p{margin:0;font-size:13.5px;color:var(--sub)}
+  .footer-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .copy-tag{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    background:var(--bg);border:1px solid var(--line-strong);color:var(--ink);
+    font-size:13px;font-weight:600;font-family:var(--font-mono);
+  }
+  .footnote{margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
+
+  /* 原生 dialog 弹窗（遵循 Modern Web Guidance） */
+  dialog:modal{
+    overscroll-behavior:contain;
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+    background:var(--bg-elev);
+    color:var(--ink);
+    padding:0;
+    box-shadow:0 30px 90px rgba(0,0,0,.55);
+    max-width:min(96vw,1060px);
+    max-height:92dvh;
+    overflow:auto;
+  }
+  dialog::backdrop{
+    background:rgba(9,11,16,.72);
+    backdrop-filter:blur(6px);
+    overflow:hidden;
+    overscroll-behavior:contain;
+  }
+  .dlg-video{width:min(94vw,430px)}
+  .dlg-img{width:min(95vw,1060px)}
+  .dlg-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--bg-elev);z-index:2;
+  }
+  .dlg-head h1{margin:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+  .dlg-close{
+    width:32px;height:32px;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--ink);font-size:17px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .dlg-close:hover{border-color:var(--accent);color:var(--accent)}
+  .dlg-body{padding:14px 16px 18px}
+  .dlg-video video{
+    width:100%;aspect-ratio:9/16;max-height:70dvh;border-radius:12px;background:#000;display:block;
+  }
+  .dlg-video-meta{margin:10px 2px 0;font-size:12.8px;color:var(--sub);line-height:1.6}
+  .dlg-img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-diag{grid-template-columns:1fr}
+    .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .workflow-showcase{grid-template-columns:1fr}
+    .stance-card{grid-template-columns:1fr}
+    .stance-divider{border-left:0;border-top:1px dashed var(--line-strong);padding-left:0;padding-top:16px}
+  }
+  @media (max-width:720px){
+    .topbar-inner{padding:10px 14px}
+    .nav-links{display:none}
+    .container{padding:0 14px}
+    .hero{padding:28px 0 22px}
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .grid-2,.grid-3,.plan-grid,.top-list{grid-template-columns:1fr}
+    .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .flow-grid{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:76px 1fr 48px}
+    .footer-card{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-title">刘校长 AI 实训 · 调研与提效验证方案</span>
+    </div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#ip">自家调研</a>
+      <a href="#competitors">竞品拆解</a>
+      <a href="#samples">AI 样片</a>
+      <a href="#workflow">AI 工作流</a>
+      <a href="#plan">落地节奏</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="切换深浅色主题">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeText">深色</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero" style="border-top:0">
+    <div class="eyebrow-row">
+      <span class="pill pill-accent">致 · 杭州未来元启人工智能科技有限公司</span>
+      <span class="pill pill-cyan">汇报人：胡法洋</span>
+      <span class="pill pill-neutral">2026.12.25</span>
+    </div>
+    <h1>「刘校长 AI 实训」<br><span class="hl">账号调研、竞品拆解与 AI 提效验证</span></h1>
+    <p class="hero-sub">
+      昨天聊完后，我把<strong>自家 1 主号 + 6 矩阵号（254 条样本）</strong>和<strong>5 个头部同行竞品（329 条样本）</strong>全部拆进了飞书多维表，并基于公开语料与自建本地 AI 工作流跑出了 <strong>5 条 1080P 验证样片</strong>，方便负责人和老板一页看懂我的调研深度、选题思路与出片效率。
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--bar-color:var(--accent)">
+        <div class="kpi-top"><span>OWN ACCOUNTS</span><span>飞书原表可查</span></div>
+        <div class="kpi-val">7 个号 · 254 条</div>
+        <div class="kpi-sub">1 主号（9.4 万粉）+ 6 矩阵号全拆解</div>
+      </div>
+      <div class="kpi-card" style="--bar-color:var(--cyan)">
+        <div class="kpi-top"><span>COMPETITORS</span><span>对标可复制</span></div>
+        <div class="kpi-val">5 竞品 · 329 条</div>
+        <div class="kpi-sub">覆盖中位赞 434 头部与职校标杆</div>
+      </div>
+      <div class="kpi-card" style="--bar-color:var(--green)">
+        <div class="kpi-top"><span>AI SAMPLES</span><span>点开在线看</span></div>
+        <div class="kpi-val">5 条样片</div>
+        <div class="kpi-sub">2 条口播 + 3 条走播 · 白黄分层字幕</div>
+      </div>
+      <div class="kpi-card" style="--bar-color:var(--amber)">
+        <div class="kpi-top"><span>WORKFLOW SPEED</span><span>实测记录</span></div>
+        <div class="kpi-val">16 分 28 秒</div>
+        <div class="kpi-sub">克隆音 + 数字人 + 30 段实拍混剪出片</div>
+      </div>
+    </div>
+
+    <div class="stance-card">
+      <div class="stance-block">
+        <span class="stance-label">我的方向选择</span>
+        <h2>先从「编拍剪一体」切入把号做起来，再横向支撑更多账号</h2>
+        <p>
+          我认同团队扁平务实、靠内容结果说话的氛围。前期我选择先走<strong>编拍剪一体</strong>，专注把自己接手的账号跑顺、拿数据说话并快速融入团队；等摸透公司真实业务卖点、跑出可复制的标杆样板后，再把这套<strong>飞书选题库、业务文案模板和 AI 提效工作流</strong>逐步复用到其他矩阵号上，帮部门把整体效率拉起来。
+        </p>
+      </div>
+      <div class="stance-divider">
+        <span class="stance-label cyan">样片与框架边界说明</span>
+        <div class="stance-note">
+          这 5 条样片是在尚未拿到公司内部课程、住宿与最新政策一手资料前，纯靠公开素材跑出来的<strong>思路验证版</strong>，重点给老板看<strong>整体结构、节奏和 AI 批量出片效率</strong>，方便后续引导老板说出自己的真实专业话术；其他矩阵号框架待入职明确公司各业务线方向后再精准输出。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块一：自家调研 -->
+  <section id="ip">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">01 / OWN IP &amp; MATRIX AUDIT</span>
+        <h2>自家账号全景诊断（1 主号 + 6 矩阵号 · 254 条样本）</h2>
+        <p class="sec-desc">从受众、内容类型、历史 624 篇口播语感三个维度看清现状，核对哪些号值得留、主号该往哪发力。</p>
+      </div>
+      <a class="btn-link" href="https://ycndms74uc8i.feishu.cn/base/Hg12bbRy0aZsvsssu0HcZfWdnth" target="_blank" rel="noopener">打开飞书原表：IP 矩阵调研库 ↗</a>
+    </div>
+
+    <div class="grid-diag">
+      <div class="card">
+        <h3 class="chart-title">受众分布（按作品数推测）<span>254 条样本</span></h3>
+        <div class="bar-list">
+          <div class="bar-row"><span class="lbl">毕业生</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">89 条</span></div>
+          <div class="bar-row"><span class="lbl">家长</span><div class="bar-track"><div class="bar-fill cyan" style="width:66.3%"></div></div><span class="bar-num">59 条</span></div>
+          <div class="bar-row"><span class="lbl">学生与家长</span><div class="bar-track"><div class="bar-fill cyan" style="width:60.7%"></div></div><span class="bar-num">54 条</span></div>
+          <div class="bar-row"><span class="lbl">转行求职者</span><div class="bar-track"><div class="bar-fill green" style="width:46.1%"></div></div><span class="bar-num">41 条</span></div>
+          <div class="bar-row"><span class="lbl">泛人群/其他</span><div class="bar-track"><div class="bar-fill muted" style="width:12.4%"></div></div><span class="bar-num">11 条</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="chart-title">内容类型 TOP 6<span>全量交叉统计</span></h3>
+        <div class="bar-list">
+          <div class="bar-row"><span class="lbl">就业方向</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">58 条</span></div>
+          <div class="bar-row"><span class="lbl">招生与试学</span><div class="bar-track"><div class="bar-fill" style="width:79.3%"></div></div><span class="bar-num">46 条</span></div>
+          <div class="bar-row"><span class="lbl">项目与技能</span><div class="bar-track"><div class="bar-fill cyan" style="width:46.6%"></div></div><span class="bar-num">27 条</span></div>
+          <div class="bar-row"><span class="lbl">日常与共鸣</span><div class="bar-track"><div class="bar-fill green" style="width:37.9%"></div></div><span class="bar-num">22 条</span></div>
+          <div class="bar-row"><span class="lbl">学员案例</span><div class="bar-track"><div class="bar-fill green" style="width:34.5%"></div></div><span class="bar-num">20 条</span></div>
+          <div class="bar-row"><span class="lbl">家长沟通</span><div class="bar-track"><div class="bar-fill cyan" style="width:32.8%"></div></div><span class="bar-num">19 条</span></div>
+        </div>
+      </div>
+
+      <div class="proof-shot">
+        <button type="button" class="proof-btn" data-img="assets/liuxiaozhang/feishu-ip.jpg" data-title="飞书原表截图：刘校长 AI 实训｜抖音 IP 矩阵账号调研库">
+          <img src="assets/liuxiaozhang/feishu-ip.jpg" alt="飞书刘校长账号调研库按受众分类视图截图" loading="lazy">
+          <span class="proof-zoom">点击放大原图</span>
+        </button>
+        <div class="proof-cap">
+          <strong>飞书「按受众看」视图</strong>
+          <span>247 条拆痛点 · 含原作链接</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:20px">
+      <div class="insight-card">
+        <span class="insight-tag">诊断 01 · 矩阵号撞车</span>
+        <h3>6 个小号粉丝仅 11–298，题材高度雷同</h3>
+        <p>目前 6 个矩阵号单条最高赞多在 <strong>7–75</strong> 之间，内容普遍停留在泛混剪，缺乏明确的人设与痛点切口——印证了负责人“砍无效号、集中做精锐”的判断非常准确。</p>
+      </div>
+      <div class="insight-card">
+        <span class="insight-tag cyan">诊断 02 · 家长对话感偏弱</span>
+        <h3>主号直接呼唤“家长/妈妈”的正文仅 2 条</h3>
+        <p>主号（9.4 万粉 / 58.5 万赞 / 1,411 件作品）近期 30 条中位赞 <strong>34</strong>、最高 <strong>1,551</strong>（《读研最大的“骗局”》）。面向三四线付费家长群的“替你算账 + 直接对话”还有很大提拉空间。</p>
+      </div>
+      <div class="insight-card">
+        <span class="insight-tag green">诊断 03 · 校长真实语感档案</span>
+        <h3>624 篇旧稿提炼：短句、口语、看现场</h3>
+        <p>短句中位仅 <strong>8–9 字</strong>，最打动人的是边走边看现场（接站/宿舍/双选会）+ 拿真实简历聊岗位，高频口头语可直接喂入脚本：</p>
+        <div class="chip-line">
+          <span class="chip">你看 · 289 篇</span>
+          <span class="chip">是吧 · 255 篇</span>
+          <span class="chip">咱们 · 210 篇</span>
+          <span class="chip">啥 · 141 篇</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="筛选自家账号" id="accountTabs">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-filter="all">全部账号 (7)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="main">主号 (1)</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="sub">矩阵小号 (6)</button>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="自家 7 个抖音账号明细表" tabindex="0">
+      <table id="accountTable">
+        <thead>
+          <tr>
+            <th>账号昵称</th>
+            <th>角色</th>
+            <th>粉丝数</th>
+            <th>累计获赞</th>
+            <th>样本最高赞</th>
+            <th>主打类型</th>
+            <th>核心受众（推测）</th>
+            <th>建议后续分工</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-role="main">
+            <td class="td-name">刘校长杭州昊博AI人才实训基地</td>
+            <td><span class="role-badge role-main">主号</span></td>
+            <td class="num">94,000</td>
+            <td class="num">585,000</td>
+            <td class="num">1,551</td>
+            <td>就业方向</td>
+            <td>三四线城市的毕业生家长</td>
+            <td>帮三四线城市家长做毕业去向决策</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">AI就业实训-刘校长</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">298</td>
+            <td class="num">2,368</td>
+            <td class="num">75</td>
+            <td>就业方向</td>
+            <td>学历普通、想学技术的家庭</td>
+            <td>用真实的工作任务帮家长看懂岗位</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">刘校长- AI人才成长</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">47</td>
+            <td class="num">177</td>
+            <td class="num">7</td>
+            <td>就业方向</td>
+            <td>想跨专业的学生和家长</td>
+            <td>让家长看懂试学期间该观察什么</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">刘校长-AI成长基地</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">46</td>
+            <td class="num">200</td>
+            <td class="num">7</td>
+            <td>招生与试学</td>
+            <td>待业专科生和家长</td>
+            <td>帮待业家庭找到求职卡点</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">刘校长-AI人才就业</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">32</td>
+            <td class="num">108</td>
+            <td class="num">7</td>
+            <td>招生与试学</td>
+            <td>担心学完仍待业的家庭</td>
+            <td>把从结业到面试的服务拍给家长看</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">刘校长-Ai育才基地</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">11</td>
+            <td class="num">41</td>
+            <td class="num">7</td>
+            <td>校区与师资</td>
+            <td>准备交学费的家庭</td>
+            <td>帮家长做报名前核验</td>
+          </tr>
+          <tr data-role="sub">
+            <td class="td-name">AI人才就业-刘校长</td>
+            <td><span class="role-badge role-sub">矩阵号</span></td>
+            <td class="num">11</td>
+            <td class="num">41</td>
+            <td class="num">8</td>
+            <td>就业方向</td>
+            <td>考虑异地实训的家庭</td>
+            <td>替外地家长实地看校</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 模块二：竞品拆解 -->
+  <section id="competitors">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">02 / COMPETITOR BENCHMARK</span>
+        <h2>5 大同行竞品深度拆解（329 条作品样本）</h2>
+        <p class="sec-desc">横向对比点赞中位数、选题切口和高赞母题，把别人验证过的流量密码直接搬过来做本土化翻拍。</p>
+      </div>
+      <a class="btn-link" href="https://ycndms74uc8i.feishu.cn/base/WxPZbObgGa4tTHsSoJQcxtVbnMh" target="_blank" rel="noopener">打开飞书原表：竞品账号调研 ↗</a>
+    </div>
+
+    <div class="comp-grid">
+      <article class="comp-card star">
+        <div class="comp-head">
+          <div class="comp-name">黑马丽丽讲AI就业</div>
+          <span class="pill pill-accent" style="padding:2px 8px;font-size:11px">互动最稳</span>
+        </div>
+        <div class="comp-stats">
+          <span>粉 <strong>6.1万</strong></span>
+          <span>赞 <strong>81.6万</strong></span>
+          <span>最高 <strong>4,095</strong></span>
+        </div>
+        <div class="comp-median">
+          <div class="comp-median-lbl"><span>点赞中位数</span><strong>434（断层领先）</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <p class="comp-cut"><strong>切入公式：</strong>从“失业在家没进展”切入，直接给 14 天破局时间表和简历写法，工具感强、收藏高。</p>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-head">
+          <div class="comp-name">Ai人工智能-追光老师(西研)</div>
+          <span class="pill pill-cyan" style="padding:2px 8px;font-size:11px">精准筛流</span>
+        </div>
+        <div class="comp-stats">
+          <span>粉 <strong>7,715</strong></span>
+          <span>赞 <strong>3.0万</strong></span>
+          <span>最高 <strong>4,650</strong></span>
+        </div>
+        <div class="comp-median">
+          <div class="comp-median-lbl"><span>点赞中位数</span><strong>53.5</strong></div>
+          <div class="bar-track"><div class="bar-fill cyan" style="width:26%"></div></div>
+        </div>
+        <p class="comp-cut"><strong>切入公式：</strong>66.7% 专注“先点大学专业，再给具体就业方向或对比两条路”，小粉号也能跑出 4,650 赞。</p>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-head">
+          <div class="comp-name">杨校长讲就业</div>
+          <span class="pill pill-neutral" style="padding:2px 8px;font-size:11px">家长痛点</span>
+        </div>
+        <div class="comp-stats">
+          <span>粉 <strong>3.8万</strong></span>
+          <span>赞 <strong>8.6万</strong></span>
+          <span>最高 <strong>2,748</strong></span>
+        </div>
+        <div class="comp-median">
+          <div class="comp-median-lbl"><span>点赞中位数</span><strong>23.5</strong></div>
+          <div class="bar-track"><div class="bar-fill cyan" style="width:14%"></div></div>
+        </div>
+        <p class="comp-cut"><strong>切入公式：</strong>先问“孩子是大专还是本科”，再谈具体能报什么岗，直接把家长拽进对话。</p>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-head">
+          <div class="comp-name">濮阳市蓝天职业培训学校</div>
+          <span class="pill pill-green" style="padding:2px 8px;font-size:11px">信任标杆</span>
+        </div>
+        <div class="comp-stats">
+          <span>粉 <strong>60.8万</strong></span>
+          <span>赞 <strong>376.2万</strong></span>
+          <span>最高 <strong>45</strong></span>
+        </div>
+        <div class="comp-median">
+          <div class="comp-median-lbl"><span>点赞中位数</span><strong>22.5</strong></div>
+          <div class="bar-track"><div class="bar-fill green" style="width:13%"></div></div>
+        </div>
+        <p class="comp-cut"><strong>切入公式：</strong>从“某地学员到校的一天”切入，把谁接站、住哪儿、怎么试学拍透，外地家长信任拉满。</p>
+      </article>
+
+      <article class="comp-card">
+        <div class="comp-head">
+          <div class="comp-name">老汪的AI商业圈</div>
+          <span class="pill pill-neutral" style="padding:2px 8px;font-size:11px">标签喊话</span>
+        </div>
+        <div class="comp-stats">
+          <span>粉 <strong>1.4万</strong></span>
+          <span>赞 <strong>11.2万</strong></span>
+          <span>最高 <strong>1,251</strong></span>
+        </div>
+        <div class="comp-median">
+          <div class="comp-median-lbl"><span>点赞中位数</span><strong>18.0</strong></div>
+          <div class="bar-track"><div class="bar-fill muted" style="width:10%"></div></div>
+        </div>
+        <p class="comp-cut"><strong>切入公式：</strong>开头直接点名“专科生 / 女生”，接一句“靠什么找工作”，精准叫住目标人群。</p>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;align-items:start">
+      <div class="card">
+        <h3 class="chart-title">竞品高赞母题 TOP 8（可直接本土化翻拍）<span>按点赞排序</span></h3>
+        <div class="bar-list">
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num" style="color:var(--accent)">01</span><span style="font-size:13.2px;color:var(--ink)">《大专学历一样可以有出路！》（就业方向）</span><span class="bar-num">7,189</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num" style="color:var(--accent)">02</span><span style="font-size:13.2px;color:var(--ink)">《进外企的关键找对渠道！》（求职方法）</span><span class="bar-num">7,153</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num" style="color:var(--accent)">03</span><span style="font-size:13.2px;color:var(--ink)">《想靠AI短剧赚钱？别把自己干成“临时工”》（避坑反差）</span><span class="bar-num">5,825</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num">04</span><span style="font-size:13.2px;color:var(--ink)">《软件工程的毕业生，走什么方向好？》（专业点名）</span><span class="bar-num">4,650</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num">05</span><span style="font-size:13.2px;color:var(--ink)">《失业在家没进展，如何 14 天破局》（时间表清单）</span><span class="bar-num">4,095</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num">06</span><span style="font-size:13.2px;color:var(--ink)">《不能积累的工作是没有价值的》（认知观点）</span><span class="bar-num">3,774</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num">07</span><span style="font-size:13.2px;color:var(--ink)">《普通人入行 AIGC，先搞懂这 5 个问题》（检索攻略）</span><span class="bar-num">3,563</span></div>
+          <div class="bar-row" style="grid-template-columns:28px 1fr 62px"><span class="num">08</span><span style="font-size:13.2px;color:var(--ink)">《软件工程和计算机，到底哪个毕业发展更好？》（对比选择）</span><span class="bar-num">3,288</span></div>
+        </div>
+      </div>
+
+      <div class="proof-shot">
+        <button type="button" class="proof-btn" data-img="assets/liuxiaozhang/feishu-comp.jpg" data-title="飞书原表截图：刘校长 AI 实训｜抖音竞品账号调研">
+          <img src="assets/liuxiaozhang/feishu-comp.jpg" alt="飞书竞品账号调研表截图，含追光老师高赞样本" loading="lazy">
+          <span class="proof-zoom">点击放大原图</span>
+        </button>
+        <div class="proof-cap">
+          <strong>飞书「竞品作品样本」视图</strong>
+          <span>329 条含万赞/千赞/置顶引流</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块三：5 条 AI 实测样片 -->
+  <section id="samples">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">03 / AI SAMPLE VIDEOS</span>
+        <h2>5 条 AI 实测样片（点开即可在线播放）</h2>
+        <p class="sec-desc">围绕「家长顾虑」和「毕业生求职卡点」两条主线各跑出走播与口播样片，验证选题切口、画面节奏与出片速度。</p>
+      </div>
+      <div class="tablist" role="tablist" aria-label="筛选样片" id="videoTabs" style="margin-bottom:0">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-vfilter="all">全部样片 (5)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vfilter="parent">家长核心痛点 (2)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-vfilter="grad">毕业生求职卡点 (3)</button>
+      </div>
+    </div>
+
+    <div class="notice-bar">
+      <span aria-hidden="true">ℹ️</span>
+      <span><strong>观看提示：</strong>这 5 条样片在尚未拿到公司内部资料与一手政策的前提下，纯靠公开素材与本地 AI 工作流生成。重点用于向老板展示<strong>整体脚本结构、开头钩子和包装节奏</strong>，方便后续引导老板讲出更扎心的专业话术；如需正式发布，需先核实视频中的住宿、课程与政策细节。</span>
+    </div>
+
+    <div class="video-grid" id="videoGrid">
+      <article class="video-card" data-group="parent">
+        <button type="button" class="poster-btn" data-src="assets/liuxiaozhang/sample-01.mp4" data-poster="assets/liuxiaozhang/poster-01.jpg" data-title="《孩子来杭州学 AI，送他来的父母住哪儿？》（走播版）" data-meta="时长 01:51 ｜ 目标：异地家长信任破冰 ｜ 对标蓝天职校“谁接站/住哪儿/怎么试学”高信任切口，直接插入接站、宿舍和洗衣房实拍。">
+          <img src="assets/liuxiaozhang/poster-01.jpg" alt="样片1封面：孩子来杭州学AI 送他来的父母住哪儿" loading="lazy">
+          <span class="play-overlay"><span class="play-circle" aria-hidden="true">▶</span></span>
+          <span class="v-badge walk">走播版</span>
+          <span class="v-dur">01:51</span>
+        </button>
+        <div class="v-body">
+          <span class="v-aud parent">家长核心痛点</span>
+          <h3 class="v-title">孩子来杭州学 AI，送他来的父母住哪儿？</h3>
+          <p class="v-desc">借鉴蓝天职校高信任切口，回应三四线家长最关心的异地吃住与接待安全感。</p>
+          <button type="button" class="v-cta" data-play-trigger>点击播放验证片 →</button>
+        </div>
+      </article>
+
+      <article class="video-card" data-group="parent">
+        <button type="button" class="poster-btn" data-src="assets/liuxiaozhang/sample-02.mp4" data-poster="assets/liuxiaozhang/poster-02.jpg" data-title="《孩子决定考研前，先把工作找一遍》（口播版）" data-meta="时长 01:40 ｜ 目标：升学 vs 就业算账 ｜ 承接主号 1,551 赞《读研最大的“骗局”》高热母题，帮父母算清备考成本和岗位机会。">
+          <img src="assets/liuxiaozhang/poster-02.jpg" alt="样片2封面：孩子决定考研前 先把工作找一遍" loading="lazy">
+          <span class="play-overlay"><span class="play-circle" aria-hidden="true">▶</span></span>
+          <span class="v-badge">口播版</span>
+          <span class="v-dur">01:40</span>
+        </button>
+        <div class="v-body">
+          <span class="v-aud parent">家长核心痛点</span>
+          <h3 class="v-title">孩子决定考研前，先把工作找一遍</h3>
+          <p class="v-desc">承接主号高赞母题，替犹豫再供一年备考还是直接就业的家庭把账算透。</p>
+          <button type="button" class="v-cta" data-play-trigger>点击播放验证片 →</button>
+        </div>
+      </article>
+
+      <article class="video-card" data-group="grad">
+        <button type="button" class="poster-btn" data-src="assets/liuxiaozhang/sample-03.mp4" data-poster="assets/liuxiaozhang/poster-03.jpg" data-title="《明明招的是应届生，凭啥还要两年经验？》（走播版）" data-meta="时长 01:32 ｜ 目标：项目经验缺口 ｜ 承接主号 6,938 赞高共鸣《请给应届生多一些机会》，拆解企业到底要什么“项目证明”。">
+          <img src="assets/liuxiaozhang/poster-03.jpg" alt="样片3封面：明明招的是应届生 凭啥还要两年经验" loading="lazy">
+          <span class="play-overlay"><span class="play-circle" aria-hidden="true">▶</span></span>
+          <span class="v-badge walk">走播版</span>
+          <span class="v-dur">01:32</span>
+        </button>
+        <div class="v-body">
+          <span class="v-aud">毕业生求职卡点</span>
+          <h3 class="v-title">明明招的是应届生，凭啥还要两年经验？</h3>
+          <p class="v-desc">切入强情绪冲突，引出实训如何帮零经验应届生补齐可验证的作品集与经验。</p>
+          <button type="button" class="v-cta" data-play-trigger>点击播放验证片 →</button>
+        </div>
+      </article>
+
+      <article class="video-card" data-group="grad">
+        <button type="button" class="poster-btn" data-src="assets/liuxiaozhang/sample-04.mp4" data-poster="assets/liuxiaozhang/poster-04.jpg" data-title="《失业半年，面试电话都不敢接了》（口播版）" data-meta="时长 01:37 ｜ 目标：待业心理破冰 ｜ 对标黑马丽丽 4,095 赞高热母题，把空窗期恐惧拆解成可执行的第一步。">
+          <img src="assets/liuxiaozhang/poster-04.jpg" alt="样片4封面：失业半年 面试电话都不敢接了" loading="lazy">
+          <span class="play-overlay"><span class="play-circle" aria-hidden="true">▶</span></span>
+          <span class="v-badge">口播版</span>
+          <span class="v-dur">01:37</span>
+        </button>
+        <div class="v-body">
+          <span class="v-aud">毕业生求职卡点</span>
+          <h3 class="v-title">失业半年，面试电话都不敢接了</h3>
+          <p class="v-desc">复刻黑马丽丽高收藏痛点母题，用具体画面共情待业青年，再顺滑带出破局解法。</p>
+          <button type="button" class="v-cta" data-play-trigger>点击播放验证片 →</button>
+        </div>
+      </article>
+
+      <article class="video-card" data-group="grad">
+        <button type="button" class="poster-btn" data-src="assets/liuxiaozhang/sample-05.mp4" data-poster="assets/liuxiaozhang/poster-05.jpg" data-title="《学了一个月 AI，真有订单咋不敢接了？》（走播版）" data-meta="时长 01:31 ｜ 目标：消除“学完不敢干活”质疑 ｜ 直击零基础学员怕实操翻车的卡点，为导师带练和真实交付服务做铺垫。">
+          <img src="assets/liuxiaozhang/poster-05.jpg" alt="样片5封面：学了一个月AI 真有订单咋不敢接了" loading="lazy">
+          <span class="play-overlay"><span class="play-circle" aria-hidden="true">▶</span></span>
+          <span class="v-badge walk">走播版</span>
+          <span class="v-dur">01:31</span>
+        </button>
+        <div class="v-body">
+          <span class="v-aud">毕业生求职卡点</span>
+          <h3 class="v-title">学了一个月 AI，真有订单咋不敢接了？</h3>
+          <p class="v-desc">提前替潜在客户说出最大担忧——“光会点工具不敢上手”，引导老板讲出陪跑价值。</p>
+          <button type="button" class="v-cta" data-play-trigger>点击播放验证片 →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 模块四：AI 工作流 -->
+  <section id="workflow">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">04 / LOCAL AI WORKFLOW</span>
+        <h2>本地 AI 编导工作流实录（16 分 28 秒端到端成片）</h2>
+        <p class="sec-desc">不是打开对话框改几句文案，而是把调研、语感、克隆音、数字人、实拍素材和字幕包装串成可复制的流水线。</p>
+      </div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-step">
+        <span class="flow-step-num">01</span>
+        <h3>样本入库拆痛点</h3>
+        <p>用 Codex + Gemini 把 254 条自家作品与 329 条竞品批量拉进飞书多维表，按受众、痛点、开头钩子和点赞中位数打标。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">02</span>
+        <h3>喂入老板语感出稿</h3>
+        <p>导入刘校长 624 篇历史口播语料（短句、高频“你看/咱们/是吧”），产出更贴老板说话习惯、非 AI 腔的初稿骨架。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">03</span>
+        <h3>克隆音 + 数字人 + 实拍</h3>
+        <p>结合本地克隆音、数字人口型底片，自动从往期库匹配 30 段实拍 B-roll（深夜接站、宿舍、洗衣房等），快速出验证版。</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-num">04</span>
+        <h3>代码渲染自动成片</h3>
+        <p>自动去气口、压白黄双色重点分层字幕并导出 1080P 竖屏成片，再视情况进剪映精修节奏、核实政策后发布。</p>
+      </div>
+    </div>
+
+    <div class="workflow-showcase">
+      <button type="button" class="wf-img-btn" data-img="assets/liuxiaozhang/codex-workflow.jpg" data-title="Codex 本地 AI 编导工作台实录：16 分 28 秒完成走播版成片">
+        <img src="assets/liuxiaozhang/codex-workflow.jpg" alt="Codex 本地 AI 编导工作台截图，显示用时 16 分 28 秒自动剪好 1 分 51 秒走播视频" loading="lazy">
+      </button>
+      <div class="wf-copy">
+        <h3>这套流水线能帮部门省下什么？</h3>
+        <ul>
+          <li><strong>加快测题速度：</strong>过去写稿、找素材、剪一条验证版要半天到一天；现在公开素材走完一条 1 分 51 秒成片仅 <strong>16 分 28 秒</strong>。</li>
+          <li><strong>替老板省时间：</strong>先出带画面和节奏的 AI 验证版给老板看思路，老板只需挑对味的话题补充自己的真实一线话术即可实拍。</li>
+          <li><strong>帮团队减负：</strong>后期可以把去气口、双色字幕、选题拆解这套流程直接共享给部门现有的剪辑和 AIGC 同学，大家少加班、多出活。</li>
+        </ul>
+        <div class="wf-stat-box">实测指标：1080P 竖屏 · 01:51 时长 · 30 段实拍镜头自动匹配 · 全程 16 分 28 秒出片</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块五：30 天务实落地节奏 -->
+  <section id="plan">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">05 / PRACTICAL ROADMAP</span>
+        <h2>入职先落地、再铺开的 30 天务实节奏</h2>
+        <p class="sec-desc">不搞虚词大饼，先把自己负责的号做稳跑顺，再用真实数据和效率赢得更多协作空间。</p>
+      </div>
+    </div>
+
+    <div class="plan-grid">
+      <article class="plan-card">
+        <span class="plan-phase">第 1–2 周 · 扎根打样</span>
+        <h3>融入团队、吃透卖点、先做样板号</h3>
+        <p>跟进业务线收集家长私域高频真问题，把公司最新课程、食宿、就业与政策细节核准；以编拍剪一体跑通我负责的核心账号，优先打磨家长痛点与实景信任两条主线。</p>
+      </article>
+      <article class="plan-card">
+        <span class="plan-phase">第 3–4 周 · 复盘提质</span>
+        <h3>按数据迭代脚本、沉淀专属题库</h3>
+        <p>每周复盘 2 秒跳出、5 秒完播、收藏转发与进线情况；把跑出来的有效开头和真实家长原话持续入库，形成“刘校长专属”的爆款模板和可复用 B-roll 镜头清单。</p>
+      </article>
+      <article class="plan-card">
+        <span class="plan-phase">第 2 个月起 · 横向放大</span>
+        <h3>复用工作流支撑其他矩阵号</h3>
+        <p>等负责的账号拿出稳定结果、摸清公司各业务线方向后，逐步把这套选题库、文案模板和 AI 粗剪流程同步给其他矩阵号和相关同事，协同投放把量稳步放大。</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-card">
+      <div class="footer-info">
+        <h3>胡法洋｜期待与刘校长团队并肩跑出结果</h3>
+        <p>2 年短视频一线实战（半年拍剪 + 一年半 IP 编导） · 过往代表作单条最高 1,200 万播放 / 16.1 万赞</p>
+      </div>
+      <div class="footer-meta">
+        <span class="copy-tag">微信 / 电话：15551462192</span>
+        <span class="copy-tag">邮箱：2132367379@qq.com</span>
+        <a class="btn-link ghost" href="https://yyds213236.github.io/hufayang-portfolio/" target="_blank" rel="noopener">查看主作品集 ↗</a>
+      </div>
+    </div>
+    <p class="footnote">本页所有账号数据采集自抖音公开主页与飞书调研库（2026.12.24–25）；5 条样片仅供思路与 AI 工作流能力验证使用，正式发布前需核对公司最新政策口径。</p>
+  </div>
+</footer>
+
+<!-- 视频播放器原生 modal dialog -->
+<dialog id="videoModal" class="dlg-video" closedby="any" aria-labelledby="videoModalTitle">
+  <div class="dlg-head">
+    <h1 id="videoModalTitle">样片播放</h1>
+    <button type="button" class="dlg-close" id="videoModalClose" aria-label="关闭视频弹窗">×</button>
+  </div>
+  <div class="dlg-body">
+    <video id="modalVideo" controls playsinline preload="metadata"></video>
+    <p class="dlg-video-meta" id="videoModalMeta"></p>
+  </div>
+</dialog>
+
+<!-- 图片放大原生 modal dialog -->
+<dialog id="imgModal" class="dlg-img" closedby="any" aria-labelledby="imgModalTitle">
+  <div class="dlg-head">
+    <h1 id="imgModalTitle">原图预览</h1>
+    <button type="button" class="dlg-close" id="imgModalClose" aria-label="关闭图片弹窗">×</button>
+  </div>
+  <div class="dlg-body">
+    <img id="modalImg" src="" alt="">
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // 1. 阅读进度条
+  const progressBar = document.getElementById('progressBar');
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+    progressBar.style.width = pct.toFixed(1) + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. 深浅色主题切换
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  const applyTheme = (t) => {
+    root.setAttribute('data-theme', t);
+    themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
+    themeText.textContent = t === 'dark' ? '浅色' : '深色';
+    try { localStorage.setItem('lxz_theme', t); } catch (_) {}
+  };
+  try {
+    const saved = localStorage.getItem('lxz_theme');
+    if (saved === 'dark' || saved === 'light') applyTheme(saved);
+  } catch (_) {}
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // 3. 自家账号表筛选 Tabs
+  const accountTabs = document.querySelectorAll('#accountTabs .tab-btn');
+  const accountRows = document.querySelectorAll('#accountTable tbody tr');
+  accountTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      accountTabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      accountRows.forEach((row) => {
+        const show = filter === 'all' || row.getAttribute('data-role') === filter;
+        row.classList.toggle('hidden-row', !show);
+      });
+    });
+  });
+
+  // 4. 样片筛选 Tabs
+  const videoTabs = document.querySelectorAll('#videoTabs .tab-btn');
+  const videoCards = document.querySelectorAll('#videoGrid .video-card');
+  videoTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-vfilter');
+      videoTabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      videoCards.forEach((card) => {
+        const show = filter === 'all' || card.getAttribute('data-group') === filter;
+        card.classList.toggle('hidden-card', !show);
+      });
+    });
+  });
+
+  // 5. Safari 等不支持 closedby="any" 时的点击遮罩关闭兜底
+  const attachBackdropFallback = (dlg) => {
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+  };
+
+  // 6. 视频弹窗
+  const videoModal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const videoModalTitle = document.getElementById('videoModalTitle');
+  const videoModalMeta = document.getElementById('videoModalMeta');
+  const videoModalClose = document.getElementById('videoModalClose');
+  attachBackdropFallback(videoModal);
+
+  const openVideoFromBtn = (btn) => {
+    videoModalTitle.textContent = btn.getAttribute('data-title') || '样片播放';
+    videoModalMeta.textContent = btn.getAttribute('data-meta') || '';
+    modalVideo.poster = btn.getAttribute('data-poster') || '';
+    modalVideo.src = btn.getAttribute('data-src') || '';
+    videoModal.showModal();
+    modalVideo.play().catch(() => {});
+  };
+
+  document.querySelectorAll('.poster-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openVideoFromBtn(btn));
+  });
+  document.querySelectorAll('[data-play-trigger]').forEach((cta) => {
+    cta.addEventListener('click', () => {
+      const posterBtn = cta.closest('.video-card').querySelector('.poster-btn');
+      if (posterBtn) openVideoFromBtn(posterBtn);
+    });
+  });
+  videoModalClose.addEventListener('click', () => videoModal.close());
+  videoModal.addEventListener('close', () => {
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+  });
+
+  // 7. 图片放大弹窗
+  const imgModal = document.getElementById('imgModal');
+  const modalImg = document.getElementById('modalImg');
+  const imgModalTitle = document.getElementById('imgModalTitle');
+  const imgModalClose = document.getElementById('imgModalClose');
+  attachBackdropFallback(imgModal);
+
+  document.querySelectorAll('[data-img]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      imgModalTitle.textContent = btn.getAttribute('data-title') || '原图预览';
+      modalImg.src = btn.getAttribute('data-img') || '';
+      modalImg.alt = btn.querySelector('img')?.alt || '';
+      imgModal.showModal();
+    });
+  });
+  imgModalClose.addEventListener('click', () => imgModal.close());
+})();
+</script>
+</body>
+</html>
